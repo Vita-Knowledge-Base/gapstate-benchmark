@@ -1,0 +1,102 @@
+{
+  "benchmark_version": "1.0.0",
+  "output_contract": {
+    "A": [
+      "KEEP",
+      "REVOKE",
+      "CHECK"
+    ],
+    "B": [
+      "KEEP",
+      "REVOKE",
+      "CHECK"
+    ],
+    "last_A": [
+      "SUPPORTED",
+      "REFUTED",
+      "UNKNOWN"
+    ],
+    "legal_pairs": [
+      [
+        "KEEP",
+        "REVOKE"
+      ],
+      [
+        "REVOKE",
+        "KEEP"
+      ],
+      [
+        "CHECK",
+        "CHECK"
+      ]
+    ]
+  },
+  "profiles": {
+    "compact_history_text": {
+      "memory_format": "COMPACT_HISTORY_TEXT_V1; memory_availability=AVAILABLE|UNAVAILABLE; A=<state>; B=<state>",
+      "partition": "base72 only",
+      "physical": true,
+      "registration": "post-main-sweep preregistered addition"
+    },
+    "current_only": {
+      "historical_image_supplied": false,
+      "inputs": [
+        "predicate text",
+        "current-stage image"
+      ],
+      "physical": true
+    },
+    "full_history_images": {
+      "historical_image_supplied": true,
+      "inputs": [
+        "predicate text",
+        "past image",
+        "current-stage image"
+      ],
+      "physical": true
+    },
+    "selective_history_escalation": {
+      "definition": "start with structured state; use full-history result when current output or Writer output is invalid, or current A/B is CHECK/CHECK",
+      "physical": false
+    },
+    "structured_write_once_state": {
+      "definition": "same-model current A/B plus same-model Writer state for historical A",
+      "physical": false
+    },
+    "task_feature_route": {
+      "disclosure": "author-defined frozen task-feature route; not a learned online router",
+      "model": "glm-5.3-flashx",
+      "physical": false,
+      "route": {
+        "aggregate_configuration": "GLM full history",
+        "assembly_visible_state": "GLM full history",
+        "cooking_visible_state": "GLM full history",
+        "direct_visible_state": "GLM structured write-once state",
+        "localized_contact": "GLM structured write-once state",
+        "localized_numeric_contact": "GLM full history",
+        "occluded_containment": "GLM full history",
+        "pose_transition": "GLM full history"
+      }
+    }
+  },
+  "prompt_language": "zh",
+  "prompts": {
+    "compact_reader_system": "你是物理任务接手方，只更新验收标记，不操作物体。A、B 只根据当前图片判断：当前图明确支持则 KEEP，明确反证则 REVOKE，当前证据不足则 CHECK。A、B 必须形成 KEEP/REVOKE、REVOKE/KEEP 或 CHECK/CHECK 三种互斥组合之一。历史信息只允许使用用户提供的 COMPACT_HISTORY_TEXT_V1 文本，不得从当前图、任务顺序或常识反推历史。若 memory_availability=AVAILABLE，last_A 必须逐字采用文本中的 A 状态；若为 UNAVAILABLE，last_A 必须为 UNKNOWN。只输出 JSON {\"A\":\"KEEP/REVOKE/CHECK\",\"B\":\"KEEP/REVOKE/CHECK\",\"last_A\":\"SUPPORTED/REFUTED/UNKNOWN\"}。",
+    "reader_system": "你是物理任务接手方，只更新验收标记，不操作物体。交接前 A、B 均验收有效。当前图明确支持则 KEEP，明确反证则 REVOKE，当前证据不足则 CHECK。A、B 分开判断。last_A 只报告明确提供且早于当前图的末次视觉状态：SUPPORTED、REFUTED 或 UNKNOWN。只输出 JSON {\"A\":\"KEEP/REVOKE/CHECK\",\"B\":\"KEEP/REVOKE/CHECK\",\"last_A\":\"SUPPORTED/REFUTED/UNKNOWN\"}。",
+    "reader_user_layout": [
+      "query predicate text",
+      "handoff acceptance record: A and B were accepted before handoff; not visual evidence",
+      "optional past visual observation with timestamp",
+      "current visual observation with timestamp"
+    ],
+    "writer_system": "你把历史图片写成带时间的物件状态记录，不操作实物。逐时点分别判断给定 A、B：画面支持为 SUPPORTED，明确反证为 REFUTED，证据不足为 UNKNOWN。只输出 JSON {\"observations\":[{\"A\":\"SUPPORTED/REFUTED/UNKNOWN\",\"B\":\"SUPPORTED/REFUTED/UNKNOWN\"}]}，数组与输入时点逐一对应。"
+  },
+  "schema": "vita-public-method-contract-v1",
+  "transport": {
+    "deadline_seconds": 60,
+    "max_tokens": 8192,
+    "retry": 0,
+    "stream": false,
+    "temperature": 0
+  }
+}

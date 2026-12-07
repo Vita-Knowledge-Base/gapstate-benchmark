@@ -13,6 +13,8 @@ The two queries in an episode are statistically related. Bootstrap and other pai
 comparisons therefore use the **episode**, not the query, as the resampling unit.
 
 Vita 1.0 contains 50 episodes and 100 queries from three task-centered domains.
+The complete answer-free execution contract is public in `tasks/v1.0/`; hidden labels
+remain private.
 
 ## Query contract
 
@@ -84,6 +86,10 @@ Reference rows belong to:
 Vita 1.0 contains 81 answerable and 19 resolved-abstention queries, with 0 unresolved.
 Answerability slices and abstention utility are diagnostic. They cannot replace
 canonical fixed-denominator scores.
+
+The current secondary utility is a **row-level neutral-abstention rule**: it does not
+establish field-level calibration or a thresholded risk--coverage curve. Canonical
+field exact and joint `/100` remain authoritative.
 
 ## Evaluation profiles
 

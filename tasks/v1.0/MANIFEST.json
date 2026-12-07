@@ -1,0 +1,49 @@
+{
+  "answer_free": true,
+  "benchmark_version": "1.0.0",
+  "domains": {
+    "Assembly101": {
+      "episodes": 17,
+      "queries": 34
+    },
+    "CaptainCook4D": {
+      "episodes": 17,
+      "queries": 34
+    },
+    "VSTAT": {
+      "episodes": 16,
+      "queries": 32
+    }
+  },
+  "episodes": 50,
+  "excluded": [
+    "Gold labels",
+    "answerability decisions",
+    "human responses and adjudication",
+    "annotator identities or maps",
+    "third-party media",
+    "provider requests, receipts, and credentials"
+  ],
+  "files": {
+    "episodes.jsonl": {
+      "bytes": 96110,
+      "sha256": "3fd3fe3717cb0fb72e611e5ae1eaf3de421bc6857d453a9562433ce7c0665cb5"
+    },
+    "methods.json": {
+      "bytes": 4167,
+      "sha256": "03554b03d2a5fa0e395c9d096c252a0cc66064a3519a77052afd062eedaa8c50"
+    },
+    "queries.jsonl": {
+      "bytes": 65440,
+      "sha256": "6c97a766e278e4dd1d97faf805d61972b5cd0e0f72a0327682910e0f620b8e96"
+    },
+    "submission-template.jsonl": {
+      "bytes": 11810,
+      "sha256": "e5dc09299febe7610e9d31ffe22561aa63cc8b64068c1482da42201c79a9f3e2"
+    }
+  },
+  "gold_included": false,
+  "media_included": false,
+  "queries": 100,
+  "schema": "vita-public-task-package-manifest-v1"
+}

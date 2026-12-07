@@ -29,14 +29,18 @@ usage because they did not complete under the frozen 60-second, zero-retry contr
 The bootstrap artifact stores `current - history`; the table below reverses the sign
 for readability.
 
-| Family | History gain | Paired episode-bootstrap 95% CI |
-|---|---:|---:|
-| DeepSeek | **+48 pp** | `[+36, +60]` |
-| GLM | **+37 pp** | `[+25, +49]` |
-| Tencent Hy4 | **+11 pp** | `[+3, +21]` |
+| Family | Pair current→history | Past A current→history | Joint current→history | Delivered current→history | Joint gain 95% CI |
+|---|---:|---:|---:|---:|---:|
+| DeepSeek | 62→74 | 14→63 | **4→52** | 98→99 | `[+36,+60]` pp |
+| GLM | 58→60 | 19→65 | **11→48** | 100→99 | `[+25,+49]` pp |
+| Tencent Hy4 | 27→15 | 6→16 | **4→15** | 33→16 | `[+3,+21]` pp |
 
-The strongest result is the consistent benefit of historical evidence, not the
-absolute ranking of service/model families.
+Providing historical evidence improves exact joint recovery under Vita's contract,
+primarily by improving the historical `past_A` field. Current-only is intentionally
+not permitted to infer unseen history from task order or common sense; it should report
+`UNKNOWN` when no earlier visual observation is supplied. These results therefore do
+**not** show that history universally improves current-frame A/B recognition, or that
+the tested services autonomously maintain persistent memory.
 
 ## Task-feature route
 
@@ -50,8 +54,10 @@ Compared with GLM full-history images:
 | Requests | 100 | 106 | **+6** |
 | Corrections / regressions | — | 0 / 0 | — |
 
-This supports a benchmark-specific Pareto signal. It does not establish universal
-routing superiority.
+This supports a benchmark-specific token/request trade-off under an
+**author-defined frozen task-feature route**. It is an offline recombination of the
+measured GLM paths, not a learned online routing-accuracy, latency, or monetary-cost
+result.
 
 ## Compact-history text
 
@@ -66,7 +72,7 @@ Compact-history text is a completed **post-main-sweep preregistered addition** o
 
 It was not part of the original main-sweep contract and must be marked accordingly.
 
-## Human ceiling
+## Two-rater observed comparison
 
 Two additional humans completed all four profiles over the same 100 queries:
 
@@ -77,7 +83,11 @@ Two additional humans completed all four profiles over the same 100 queries:
 | task-feature route | **86** | **86** | 100/100 |
 | oracle human past fact | **95** | **95** | 100/100 |
 
-The oracle is non-deployable. Human quality, coverage, and agreement are valid, but
+The two raters produced identical complete tuples in all four profiles. This is an
+observed two-rater comparison, not a population-level human upper bound or proof of
+independent causal effects. The profiles were completed in a fixed order, and
+current-only instructed `last_A=UNKNOWN`. The oracle is non-deployable. Human quality,
+coverage, and agreement are valid, but
 comparative wall-clock claims are prohibited: Base C1 and Extension C2 contain
 near-zero non-route active-time telemetry.
 

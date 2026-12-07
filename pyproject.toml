@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vita-benchmark"
-version = "1.0.0"
+version = "1.0.1"
 description = "Public scorer and validation tools for Vita Benchmark"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -28,6 +28,8 @@ Releases = "https://github.com/Vita-Knowledge-Base/vita-benchmark/releases"
 [project.scripts]
 vita-score = "vita_benchmark.scorer:cli"
 vita-validate = "vita_benchmark.scorer:validate_cli"
+vita-normalize = "vita_benchmark.scorer:normalize_cli"
+vita-materialize = "vita_benchmark.materialize:cli"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

@@ -86,6 +86,7 @@ POLICY_TEXT_ALLOWLIST = {
     Path("docs/BENCHMARK.md"),
     Path("docs/DATA.md"),
     Path("docs/ETHICS.md"),
+    Path("docs/EVALUATION.md"),
     Path("docs/QUICKSTART.md"),
     Path("release-notes/v1.0.0.md"),
 }
@@ -159,6 +160,7 @@ def audit_repository(root: Path) -> dict[str, Any]:
                 _finding(relative, "unknown_file_type", f"unreviewed suffix {path.suffix}")
             )
 
+    _inspect_answer_free_tasks(root, findings)
     return {
         "schema": "vita-public-repo-audit-v1",
         "status": "PASS" if not findings else "FAIL",
@@ -175,6 +177,127 @@ def audit_repository(root: Path) -> dict[str, Any]:
         "findings": findings,
         "manifest": manifest,
     }
+
+
+def _read_jsonl(path: Path) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def _inspect_answer_free_tasks(
+    root: Path, findings: list[dict[str, str]]
+) -> None:
+    """Check that the canonical public task package is complete and answer-free."""
+    task_root = root / "tasks/v1.0"
+    if not task_root.is_dir():
+        return
+    required = {
+        "MANIFEST.json",
+        "episodes.jsonl",
+        "queries.jsonl",
+        "methods.json",
+        "submission-template.jsonl",
+    }
+    if {path.name for path in task_root.iterdir() if path.is_file()} != required:
+        findings.append(
+            _finding(
+                Path("tasks/v1.0"),
+                "task_package_files",
+                "canonical answer-free task package file set differs from contract",
+            )
+        )
+        return
+    try:
+        manifest = json.loads((task_root / "MANIFEST.json").read_text())
+        episodes = _read_jsonl(task_root / "episodes.jsonl")
+        queries = _read_jsonl(task_root / "queries.jsonl")
+        template = _read_jsonl(task_root / "submission-template.jsonl")
+    except (json.JSONDecodeError, OSError, TypeError) as error:
+        findings.append(
+            _finding(Path("tasks/v1.0"), "task_package_parse", str(error))
+        )
+        return
+
+    if not (
+        manifest.get("answer_free") is True
+        and manifest.get("gold_included") is False
+        and manifest.get("media_included") is False
+        and len(episodes) == manifest.get("episodes") == 50
+        and len(queries) == manifest.get("queries") == 100
+        and len(template) == 100
+    ):
+        findings.append(
+            _finding(
+                Path("tasks/v1.0/MANIFEST.json"),
+                "task_package_denominator",
+                "answer-free boundary or fixed denominator changed",
+            )
+        )
+
+    private_keys = {
+        "A",
+        "B",
+        "last_A",
+        "answer",
+        "answerability_class",
+        "answerability_status",
+        "human_gold_materialized",
+        "reference_source",
+        "reference_source_file",
+        "confidence",
+        "ambiguity_reason",
+        "adjudicated",
+        "targeted_followup",
+    }
+    for relative, rows in (
+        (Path("tasks/v1.0/episodes.jsonl"), episodes),
+        (Path("tasks/v1.0/queries.jsonl"), queries),
+    ):
+        for index, row in enumerate(rows, 1):
+            overlap = set(row) & private_keys
+            if overlap:
+                findings.append(
+                    _finding(
+                        relative,
+                        "task_package_private_keys",
+                        f"row {index} contains {sorted(overlap)}",
+                    )
+                )
+
+    query_ids = [row.get("query_id") for row in queries]
+    template_ids = [row.get("query_id") for row in template]
+    if (
+        len(set(query_ids)) != 100
+        or query_ids != template_ids
+        or any(
+            row.get("outcome") != "not_attempted"
+            or row.get("answer") != {}
+            or row.get("usage_event_ids") != []
+            or row.get("usage") != []
+            for row in template
+        )
+    ):
+        findings.append(
+            _finding(
+                Path("tasks/v1.0/submission-template.jsonl"),
+                "task_package_template",
+                "submission template does not exactly match answer-free query IDs",
+            )
+        )
+
+    for name, item in manifest.get("files", {}).items():
+        path = task_root / name
+        if (
+            not path.is_file()
+            or path.stat().st_size != item.get("bytes")
+            or hashlib.sha256(path.read_bytes()).hexdigest() != item.get("sha256")
+        ):
+            findings.append(
+                _finding(
+                    Path("tasks/v1.0") / name,
+                    "task_package_hash",
+                    "file does not match task-package manifest",
+                )
+            )
 
 
 def main() -> int:

@@ -70,3 +70,22 @@ The public GitHub publication has a separate generated manifest because it conta
 repository-specific documentation and tests. It does not replace the release-final
 archive hash above.
 
+## Vita 1.0.1
+
+Patch publication; canonical tasks, evidence, Gold, denominator, labels, and all
+published scores are unchanged.
+
+Changes:
+
+- publishes the complete answer-free 50-episode/100-query execution package;
+- adds deterministic evidence materialization from authorized upstream media;
+- documents and implements controlled hidden-Gold evaluation requests;
+- adds raw-output normalization so missing/malformed model outputs become explicit
+  failures while duplicate/extra IDs still fail closed;
+- clarifies component-level history effects, the author-defined offline route,
+  row-level abstention utility, and the two-rater observed comparison;
+- fixes editable-install CI/public-audit compatibility.
+
+Score impact: **none**. Vita 1.0.1 remains bound to the unchanged 1.0.0 Release-final
+archive and Gold.
+

@@ -130,6 +130,110 @@ def validate_submission_rows(
     }
 
 
+def normalize_submission_rows(
+    raw_rows: Iterable[dict[str, Any]],
+    expected_ids: Iterable[str],
+) -> list[dict[str, Any]]:
+    """Normalize raw system outputs into one fail-closed row per canonical ID.
+
+    Missing rows, non-object rows, malformed delivered answers, and unsupported
+    outcomes become explicit ``protocol_failure`` rows. Duplicate or extra IDs
+    remain hard errors because silently choosing or dropping them could change
+    the fixed denominator.
+    """
+    expected = list(expected_ids)
+    if (
+        len(expected) != len(set(expected))
+        or not all(isinstance(item, str) and item for item in expected)
+    ):
+        raise ValueError("expected IDs must be unique non-empty strings")
+    expected_set = set(expected)
+    supplied: dict[str, dict[str, Any]] = {}
+
+    for index, value in enumerate(raw_rows, 1):
+        if not isinstance(value, dict):
+            # A non-object cannot carry a trustworthy ID. It is ignored here;
+            # every absent canonical ID is filled explicitly below.
+            continue
+        query_id = value.get("query_id")
+        if not isinstance(query_id, str) or not query_id:
+            continue
+        if query_id not in expected_set:
+            raise ValueError(f"row {index}: extra query ID: {query_id}")
+        if query_id in supplied:
+            raise ValueError(f"duplicate query ID: {query_id}")
+        supplied[query_id] = value
+
+    result: list[dict[str, Any]] = []
+    for query_id in expected:
+        raw = supplied.get(query_id)
+        usage_event_ids: list[str] = []
+        usage_rows: list[dict[str, int] | None] = []
+        if raw is not None:
+            ids = raw.get("usage_event_ids")
+            values = raw.get("usage")
+            if (
+                isinstance(ids, list)
+                and all(isinstance(item, str) and item for item in ids)
+                and len(ids) == len(set(ids))
+                and isinstance(values, list)
+                and len(values) == len(ids)
+                and all(
+                    event is None
+                    or (
+                        isinstance(event, dict)
+                        and set(event) == {"total_tokens"}
+                        and isinstance(event["total_tokens"], int)
+                        and not isinstance(event["total_tokens"], bool)
+                        and event["total_tokens"] >= 0
+                    )
+                    for event in values
+                )
+            ):
+                usage_event_ids = ids
+                usage_rows = values
+
+        valid = bool(
+            raw is not None
+            and raw.get("outcome") in LEGAL_OUTCOMES
+            and (
+                (
+                    raw["outcome"] == "delivered"
+                    and _validate_answer(raw.get("answer"))
+                )
+                or (
+                    raw["outcome"] != "delivered"
+                    and (
+                        raw.get("answer") in ({}, None)
+                        or _validate_answer(raw.get("answer"))
+                    )
+                )
+            )
+        )
+        if valid:
+            outcome = raw["outcome"]
+            answer = raw.get("answer")
+            if outcome != "delivered" and answer is None:
+                answer = {}
+        else:
+            outcome = "protocol_failure"
+            answer = {}
+        result.append(
+            {
+                "query_id": query_id,
+                "outcome": outcome,
+                "answer": answer,
+                "usage_event_ids": usage_event_ids,
+                "usage": usage_rows,
+            }
+        )
+
+    # This final strict pass preserves usage-event conflict checks and ensures
+    # the normalized result remains exactly on the expected denominator.
+    validate_submission_rows(result, expected_ids=expected_set)
+    return result
+
+
 def validate_gold_rows(gold_rows: Iterable[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     rows = list(gold_rows)
     gold: dict[str, dict[str, Any]] = {}
@@ -232,6 +336,39 @@ def validate_cli() -> None:
     args = parser.parse_args()
     result = validate_submission_rows(read_jsonl(args.submission))
     _write_result(result, args.output)
+
+
+def normalize_cli() -> None:
+    parser = argparse.ArgumentParser(
+        description="Normalize raw outputs into a complete fail-closed Vita submission."
+    )
+    parser.add_argument("raw_submission", type=Path)
+    parser.add_argument(
+        "--queries",
+        type=Path,
+        required=True,
+        help="answer-free canonical queries.jsonl",
+    )
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    expected = [row["query_id"] for row in read_jsonl(args.queries)]
+    rows = normalize_submission_rows(read_jsonl(args.raw_submission), expected)
+    args.output.write_text(
+        "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows),
+        encoding="utf-8",
+    )
+    print(
+        json.dumps(
+            {
+                "schema": "vita-normalization-report-v1",
+                "queries": len(rows),
+                "output": str(args.output),
+                "outcomes": dict(Counter(row["outcome"] for row in rows)),
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

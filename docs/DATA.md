@@ -6,7 +6,8 @@ Vita follows a **pointer-not-media** release model. This repository contains no 
 frame, audio, or other third-party evidence payload. Users obtain source data from the
 upstream providers under upstream conditions.
 
-The canonical task/reference package remains operator-controlled because:
+The canonical answer-free task package is public in `tasks/v1.0/`. The reference and
+media remain operator/upstream controlled because:
 
 - Assembly101 access is gated and its media is not rehosted;
 - hidden Gold must remain private for evaluation integrity;
@@ -69,6 +70,9 @@ was replaced and repaired tasks received new IDs.
 ## What the public repository contains
 
 - task and submission schemas;
+- all 50 answer-free episode records and 100 query records;
+- upstream source/version pointers, evidence timestamps, extraction rules, and evidence hashes;
+- frozen prompts, profile definitions, and routing rules;
 - scorer and validation code;
 - aggregate benchmark and human-ceiling results;
 - bootstrap summaries;
@@ -78,7 +82,7 @@ was replaced and repaired tasks received new IDs.
 ## What it intentionally excludes
 
 - per-query hidden Gold;
-- canonical query/reference rows;
+- answerability decisions and canonical reference rows;
 - raw human annotations;
 - annotator identity or opaque-ID maps;
 - per-query scored predictions and private slices;
@@ -87,12 +91,14 @@ was replaced and repaired tasks received new IDs.
 - credentials, signed URLs, or local paths;
 - restricted or third-party media.
 
-## Access requests
+## Evaluation requests
 
-The current public release does not promise direct distribution of excluded assets.
-Questions about evaluation access should go through the
-[Vita repository](https://github.com/Vita-Knowledge-Base/vita-benchmark) issue or
-verified team contact channel. Do not ask upstream dataset maintainers for Vita's
+Authorized users can materialize official evidence from upstream media using
+`tasks/v1.0/episodes.jsonl` and `vita-materialize`. Official hidden-Gold scoring is
+requested with the repository's **Evaluation request** issue template; only metadata
+and the submission SHA-256 belong in the public issue. The operator provides a private
+transfer channel and returns versioned aggregate results. See
+[`EVALUATION.md`](EVALUATION.md). Do not ask upstream dataset maintainers for Vita's
 hidden Gold; it is maintained separately from upstream source data.
 
 ## Legal boundary

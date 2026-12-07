@@ -19,7 +19,7 @@ Vita Benchmark 1.0 is a release-final, independently audited benchmark:
 - frozen **21/21 release gate**
 
 > This repository distributes code, documentation, schemas, aggregate results, and
-> source pointers. It does **not** redistribute third-party media, hidden Gold, raw
+> answer-free canonical tasks/source pointers. It does **not** redistribute third-party media, hidden Gold, raw
 > human responses, annotator maps, provider receipts, or credentials.
 
 Repository: <https://github.com/Vita-Knowledge-Base/vita-benchmark>  
@@ -58,9 +58,11 @@ The frozen task-feature route matched GLM full history at **48/100**, used
 **6,626 fewer known tokens**, and required **6 more requests**. This is a
 quality-preserving token signal on this benchmark—not a universal routing claim.
 
-Two additional humans reached 14/100 current-only, 85/100 full-history,
+Two additional raters reached 14/100 current-only, 85/100 full-history,
 86/100 task-feature-route, and 95/100 with an oracle past-state fact. The oracle is
-non-deployable. Human timing telemetry does not support comparative wall-clock claims.
+non-deployable. Their complete tuples were identical in all four profiles; this is a
+two-rater observed comparison, not a population-level human upper bound. Human timing
+telemetry does not support comparative wall-clock claims.
 
 See [Results](docs/RESULTS.md) for quality, coverage, cost, confidence intervals, and
 mandatory caveats.
@@ -85,8 +87,14 @@ vita-score \
 ```
 
 The public repository intentionally contains no canonical Gold. Official hidden-test
-evaluation must be performed by the benchmark operator or a future authorized scoring
-service. See [Quickstart](docs/QUICKSTART.md).
+evaluation is performed by the benchmark operator through the controlled evaluation
+workflow. See [Quickstart](docs/QUICKSTART.md) and
+[Evaluation](docs/EVALUATION.md).
+
+The answer-free canonical execution package is in [`tasks/v1.0/`](tasks/v1.0/):
+50 episodes, 100 predicates/stages, upstream source pointers, timestamps, frame hashes,
+method prompts, and a complete submission template. Authorized users can therefore run
+the official tasks without receiving hidden labels.
 
 ## Task and answer contract
 
@@ -126,6 +134,7 @@ conditions. See [Data](docs/DATA.md), [Ethics](docs/ETHICS.md), and [NOTICE](NOT
 
 ```text
 docs/                  Benchmark, data, results, ethics, and versioning guides
+tasks/v1.0/            Answer-free canonical task and evidence contract
 examples/              Synthetic submission and Gold examples only
 results/               Aggregate release-final results
 src/vita_benchmark/    Public fixed-denominator scorer
@@ -155,7 +164,7 @@ without invented personal authors, DOI, or venue. Update those fields only with
 verified bibliographic information. Until then, cite the repository release:
 
 ```text
-Vita Benchmark Team. Vita Benchmark, version 1.0.0, 2026.
+Vita Benchmark Team. Vita Benchmark, version 1.0.1, 2026.
 ```
 
 ## License and contributions

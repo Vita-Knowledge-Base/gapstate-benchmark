@@ -35,6 +35,10 @@ Never commit:
 
 Use synthetic examples in tests.
 
+Evaluation access requests should use the dedicated issue form. Do not place
+submissions, restricted media, credentials, provider receipts, or suspected hidden
+labels in public issues.
+
 ## Dataset changes
 
 Do not submit a “fix” that silently changes a 1.0 task, reference, answerability class,

@@ -1,0 +1,23 @@
+{
+  "schema": "vita-controlled-evaluation-public-receipt-v1",
+  "date": "2026-12-07",
+  "benchmark_version": "1.0.1",
+  "canonical_task_version": "1.0.0",
+  "task_manifest_sha256": "aec26b098700003964256aa28a0da132348d5b3c72b942b1c4db6b181a62eb4a",
+  "materialization": {
+    "status": "PASS",
+    "episodes": 50,
+    "evidence_files": 150
+  },
+  "controlled_scoring": {
+    "status": "PASS",
+    "queries": 100,
+    "delivered": 99,
+    "pair": 60,
+    "past_A": 65,
+    "joint": 48,
+    "known_tokens": 178645,
+    "private_per_query_rows_returned": false
+  },
+  "boundary": "Operator-side smoke test using existing frozen GLM full-history outputs. This verifies the public-task-to-private-aggregate workflow; it is not a new external model experiment or evidence of independent third-party adoption."
+}

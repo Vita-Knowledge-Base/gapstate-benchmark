@@ -30,6 +30,16 @@ archive/binary formats.
 
 ## 3. Understand a submission row
 
+The answer-free official task package is `tasks/v1.0/`; verify it first:
+
+```bash
+python -m json.tool tasks/v1.0/MANIFEST.json
+wc -l tasks/v1.0/episodes.jsonl tasks/v1.0/queries.jsonl
+```
+
+Expected counts are 50 episodes and 100 queries. Use `vita-materialize` with
+authorized upstream media as described in [Evaluation](EVALUATION.md).
+
 `examples/submission.example.jsonl` is synthetic and contains two rows. A canonical
 submission row has exactly:
 
@@ -68,6 +78,16 @@ Allowed past-state labels:
 
 For a failed row, `answer` may be `{}`. The row remains in the fixed denominator and
 scores zero. Never remove a row because the system failed.
+
+For raw outputs, normalize missing or malformed results into explicit failures:
+
+```bash
+vita-normalize raw-submission.jsonl \
+  --queries tasks/v1.0/queries.jsonl \
+  --output submission.jsonl
+```
+
+Duplicate/extra IDs still fail closed; missing IDs become `protocol_failure`.
 
 ## 4. Validate a submission without Gold
 
@@ -114,6 +134,10 @@ If you are not an authorized evaluator, retain your submission and bind it to:
 - prompt and preprocessing;
 - timeout and retry policy;
 - complete physical outcome and usage accounting.
+
+Then open the **Evaluation request** issue template with only this metadata and the
+submission SHA-256. The operator supplies a private transfer channel and returns
+fixed-denominator aggregates. Never post media or the submission publicly.
 
 ## 7. Report results correctly
 

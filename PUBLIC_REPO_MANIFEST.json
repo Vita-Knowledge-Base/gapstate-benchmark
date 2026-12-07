@@ -1,6 +1,11 @@
 {
   "files": [
     {
+      "bytes": 1935,
+      "path": ".github/ISSUE_TEMPLATE/evaluation-request.yml",
+      "sha256": "623378cf21bc4336f612acea7a404abf09cb82a3a34402911ada5ee97639334d"
+    },
+    {
       "bytes": 733,
       "path": ".github/workflows/ci.yml",
       "sha256": "663140e005db69b45bf350262357619905583a3febb8776204a720696526c172"
@@ -13,12 +18,12 @@
     {
       "bytes": 905,
       "path": "CITATION.cff",
-      "sha256": "f512374f63883e4aa76ad04ce924fd85354495a4338c2516665f3892a8e1c92d"
+      "sha256": "c55f1db1efbec257dc5941429494abfb3abfea1c50f2250301e32d264344ac6a"
     },
     {
-      "bytes": 1836,
+      "bytes": 2022,
       "path": "CONTRIBUTING.md",
-      "sha256": "b25323d4dd15773d8754096319f80b1dd65f12b6348bf75b6c081a93dc3d33ba"
+      "sha256": "458a0cc53daf157ca739ae9f57c5a66167b534581ff09fea22ac3219d15171f1"
     },
     {
       "bytes": 11362,
@@ -31,9 +36,9 @@
       "sha256": "171d08e1b7ed5c2a39d3c23323c491118d75b8b8ba9c5c509545d5b6368456d1"
     },
     {
-      "bytes": 6395,
+      "bytes": 6981,
       "path": "README.md",
-      "sha256": "9bb8c6701de8e912304b29f64ece174c4188d5d1d538213593b61c7ed4198895"
+      "sha256": "008d3ceec451d53d13661415304d7fc2a74de7c28996d3754dc244e1fdd425f9"
     },
     {
       "bytes": 1416,
@@ -41,9 +46,9 @@
       "sha256": "58bb308c286c791544671ceb653f7a33019968977a14ee93000e94fd154d02be"
     },
     {
-      "bytes": 6497,
+      "bytes": 10570,
       "path": "audit_public_repo.py",
-      "sha256": "9d2b0da3803e4009c620d804c21e1bd5960a9e208f400e1eeb3f60519cce21db"
+      "sha256": "3ac47124b805bf706246ca8afd817204ef3ef0fae4c24f8d11619a080d6ac30b"
     },
     {
       "bytes": 967,
@@ -51,14 +56,14 @@
       "sha256": "21a5b9a546943d03c379bded7fff06236a0b8d97d94be194b1cf783dc7a77470"
     },
     {
-      "bytes": 4034,
+      "bytes": 4357,
       "path": "docs/BENCHMARK.md",
-      "sha256": "22dd8f9b5b4f52d1f8c29d80dd2fca207597be7c0336982e51776806774f7c15"
+      "sha256": "1bf46bd7fb8784b9f37c18e6750e6f134ccf425c1ad5cec596c536763abc42b7"
     },
     {
-      "bytes": 3837,
+      "bytes": 4315,
       "path": "docs/DATA.md",
-      "sha256": "d28477e669ce0ec9e3b0d0f2bf7842a521998e7f347a9673825e2c0fc49cd12d"
+      "sha256": "f81f9a2017d4fa791843eb4b171d5bbbca86ec85e50fc6d97e1c5352b2b9d348"
     },
     {
       "bytes": 3319,
@@ -66,19 +71,24 @@
       "sha256": "418511593740e1f0273064eb696bf300e03db9d164aae6c884f8d8a6e18b22b4"
     },
     {
-      "bytes": 3095,
+      "bytes": 4295,
+      "path": "docs/EVALUATION.md",
+      "sha256": "0e34ee59b683c8b688f757372275ea5354d22e6026a2e8e0ab41516fc5cc669f"
+    },
+    {
+      "bytes": 3952,
       "path": "docs/QUICKSTART.md",
-      "sha256": "b0c4ab781a3d5309b33258d1d7b728bcd6d52d842247caca85e33158a5858e00"
+      "sha256": "f01efa39dba84cf746667389f644191cb82f11952ac32301504c745c97106c24"
     },
     {
-      "bytes": 4235,
+      "bytes": 5235,
       "path": "docs/RESULTS.md",
-      "sha256": "a0ce7c27a749589a7918300e6098dc23b724743d709b830b927391a4ca934f7d"
+      "sha256": "680686dc73760c6b7273d2d11fbaa98f6fce3d5788728c6365a0e77f4cbacfaf"
     },
     {
-      "bytes": 1535,
+      "bytes": 2351,
       "path": "docs/VERSIONING.md",
-      "sha256": "3c4ccdc62c031e3f29fa9b8c36375aa7992eb5c10023474552f53383f5edd444"
+      "sha256": "57ee9df661b5590399cf0d92293bdaa0a7c3c0714c12860f773d71285ef1e47c"
     },
     {
       "bytes": 144,
@@ -91,14 +101,19 @@
       "sha256": "9d9fb048f29fce98f4dc6cc7a9834e99a84a6af20531809edcab3a35b3de7522"
     },
     {
-      "bytes": 1140,
+      "bytes": 1247,
       "path": "pyproject.toml",
-      "sha256": "43b7b19d8eacdf81f36db25d3a855420804592b0bb0cf1fb870b0174384ebc3f"
+      "sha256": "295668c3493b6b53de8346357fa49d00e700bee17801c1413807e48567a82305"
     },
     {
       "bytes": 2298,
       "path": "release-notes/v1.0.0.md",
       "sha256": "defa18ee4ee305713cc4f95f30c863ebcd177ed6c7d4ffe7944e6bb17624a422"
+    },
+    {
+      "bytes": 990,
+      "path": "release-notes/v1.0.1.md",
+      "sha256": "8f34f0a5d9c9acec9ecfeb58d23e8369a47c46b87b4da8474d6e46b2e39a31f0"
     },
     {
       "bytes": 3681,
@@ -136,24 +151,64 @@
       "sha256": "c2cf77eaa83dbe7763d7233e3c47d9417a652ae231bde89d431b478d29ffb56c"
     },
     {
-      "bytes": 202,
+      "bytes": 298,
       "path": "src/vita_benchmark/__init__.py",
-      "sha256": "fd81ee40790bd738ef6ac2c2e2c9a68ddd4fbebe6b418d72bea5a13d0d9a8486"
+      "sha256": "e3aec3e6b2a208011fd1b9995773009206f6f6bf39f849b56c2e9f9ee3ff02db"
     },
     {
-      "bytes": 8406,
+      "bytes": 5078,
+      "path": "src/vita_benchmark/materialize.py",
+      "sha256": "8b7b0b775e6e18102153ea2810d45289be4e6b2ebf9c4faf09fc3de2e255e9af"
+    },
+    {
+      "bytes": 13357,
       "path": "src/vita_benchmark/scorer.py",
-      "sha256": "cb561e7c8c09df0654e28fc82b1e642c1e3e0c0859b5c8484ebcab0583f6d561"
+      "sha256": "5b49e96969b7386856385744d28af5b62c689f057fb52b0875355d39c88ccf90"
     },
     {
-      "bytes": 1353,
+      "bytes": 1215,
+      "path": "tasks/v1.0/MANIFEST.json",
+      "sha256": "aec26b098700003964256aa28a0da132348d5b3c72b942b1c4db6b181a62eb4a"
+    },
+    {
+      "bytes": 96110,
+      "path": "tasks/v1.0/episodes.jsonl",
+      "sha256": "3fd3fe3717cb0fb72e611e5ae1eaf3de421bc6857d453a9562433ce7c0665cb5"
+    },
+    {
+      "bytes": 4167,
+      "path": "tasks/v1.0/methods.json",
+      "sha256": "03554b03d2a5fa0e395c9d096c252a0cc66064a3519a77052afd062eedaa8c50"
+    },
+    {
+      "bytes": 65440,
+      "path": "tasks/v1.0/queries.jsonl",
+      "sha256": "6c97a766e278e4dd1d97faf805d61972b5cd0e0f72a0327682910e0f620b8e96"
+    },
+    {
+      "bytes": 11810,
+      "path": "tasks/v1.0/submission-template.jsonl",
+      "sha256": "e5dc09299febe7610e9d31ffe22561aa63cc8b64068c1482da42201c79a9f3e2"
+    },
+    {
+      "bytes": 1891,
+      "path": "tests/test_materialize.py",
+      "sha256": "88ed2036d56795532445e539061f584cc5a11d0ace03b398452eaa8e3e93ebe5"
+    },
+    {
+      "bytes": 1817,
       "path": "tests/test_public_boundary.py",
-      "sha256": "5e3bb39e8dde5aa95b8cea6b2e60f4a860c6e05b6fc842c3dce08a2ac143242c"
+      "sha256": "acb4b992f8e7cbe1f075ca256b3a21aa97af15e6928eff3d716425722019ea97"
     },
     {
-      "bytes": 2417,
+      "bytes": 3738,
       "path": "tests/test_scorer.py",
-      "sha256": "7e0e149f3579625fff0aae4d5cb7e117d9029af6b192783f08770c10512208d1"
+      "sha256": "ab465458c607fa016aef73a443c41ded6c78cd8c9bedede5fe39fad3b2a212c9"
+    },
+    {
+      "bytes": 806,
+      "path": "verification/v1.0.1-controlled-evaluation-smoke.json",
+      "sha256": "0b0ceefb3b49d4673a4f59e3f84ff041a0ff7eb154133f878a23972dede032cd"
     }
   ],
   "schema": "vita-public-repo-manifest-v1"

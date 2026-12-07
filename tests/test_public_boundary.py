@@ -34,6 +34,17 @@ class PublicBoundaryTest(unittest.TestCase):
         )
         self.assertTrue(any(item["rule"] == "credential" for item in findings))
 
+    def test_answer_free_task_package_is_present(self):
+        result = AUDIT.audit_repository(ROOT)
+        self.assertFalse(
+            any(item["rule"].startswith("task_package") for item in result["findings"]),
+            result["findings"],
+        )
+        queries = AUDIT._read_jsonl(ROOT / "tasks/v1.0/queries.jsonl")
+        self.assertEqual(len(queries), 100)
+        self.assertNotIn("A", queries[0])
+        self.assertNotIn("last_A", queries[0])
+
 
 if __name__ == "__main__":
     unittest.main()

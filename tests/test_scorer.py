@@ -6,7 +6,11 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from vita_benchmark.scorer import score_rows, validate_submission_rows
+from vita_benchmark.scorer import (
+    normalize_submission_rows,
+    score_rows,
+    validate_submission_rows,
+)
 
 
 class ScorerTest(unittest.TestCase):
@@ -60,6 +64,35 @@ class ScorerTest(unittest.TestCase):
         rows[0]["answer"]["B"] = "KEEP"
         with self.assertRaisesRegex(ValueError, "malformed"):
             validate_submission_rows(rows)
+
+    def test_normalizer_keeps_all_expected_ids_and_maps_malformed_to_failure(self):
+        raw = [
+            {
+                **self.submission[0],
+                "answer": {"A": "KEEP", "B": "KEEP", "last_A": "SUPPORTED"},
+            }
+        ]
+        normalized = normalize_submission_rows(raw, ["q1", "q2"])
+        self.assertEqual([row["query_id"] for row in normalized], ["q1", "q2"])
+        self.assertEqual(
+            [row["outcome"] for row in normalized],
+            ["protocol_failure", "protocol_failure"],
+        )
+        self.assertTrue(all(row["answer"] == {} for row in normalized))
+
+    def test_normalizer_preserves_valid_failure_and_usage(self):
+        normalized = normalize_submission_rows(self.submission, ["q1", "q2"])
+        self.assertEqual(normalized, self.submission)
+
+    def test_normalizer_rejects_duplicate_or_extra_ids(self):
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            normalize_submission_rows(
+                [self.submission[0], self.submission[0]], ["q1", "q2"]
+            )
+        extra = json.loads(json.dumps(self.submission[0]))
+        extra["query_id"] = "q-extra"
+        with self.assertRaisesRegex(ValueError, "extra"):
+            normalize_submission_rows([extra], ["q1", "q2"])
 
 
 if __name__ == "__main__":
