@@ -28,12 +28,12 @@
     {
       "bytes": 1707,
       "path": "NOTICE",
-      "sha256": "892abbb119a18829952f9d3a10c6956750225885caf99092ea1ff5aee4a592eb"
+      "sha256": "171d08e1b7ed5c2a39d3c23323c491118d75b8b8ba9c5c509545d5b6368456d1"
     },
     {
       "bytes": 6395,
       "path": "README.md",
-      "sha256": "a27207a95c1212a02e080e4643f01cc66d122f64fa5452344dbe74099917e80f"
+      "sha256": "9bb8c6701de8e912304b29f64ece174c4188d5d1d538213593b61c7ed4198895"
     },
     {
       "bytes": 1416,
@@ -78,7 +78,7 @@
     {
       "bytes": 1535,
       "path": "docs/VERSIONING.md",
-      "sha256": "bda73548b401961680a5b70c71b9749a4a3710daae519e5f735fdf22726dddd2"
+      "sha256": "3c4ccdc62c031e3f29fa9b8c36375aa7992eb5c10023474552f53383f5edd444"
     },
     {
       "bytes": 144,
@@ -98,7 +98,7 @@
     {
       "bytes": 2298,
       "path": "release-notes/v1.0.0.md",
-      "sha256": "d85e0a765fc0082de40e43edc01c7b5a7063e8eb36196eda5a7785653878395d"
+      "sha256": "defa18ee4ee305713cc4f95f30c863ebcd177ed6c7d4ffe7944e6bb17624a422"
     },
     {
       "bytes": 3681,

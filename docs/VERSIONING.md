@@ -63,7 +63,7 @@ Results from different manifests must not be silently merged.
 Release-final source archive:
 
 ```text
-SHA-256 77a71c952a5774ee07c55fc424324d391fe94eb298ac4efc6bd956916399f9ca
+SHA-256 9e170990a90f239bad51849e546284e788f1fa4620200cd11339ce9092b16819
 ```
 
 The public GitHub publication has a separate generated manifest because it contains

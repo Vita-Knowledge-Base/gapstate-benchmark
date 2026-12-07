@@ -140,7 +140,7 @@ The source release-final archive is frozen separately:
 
 ```text
 vita-benchmark-1.0.zip
-SHA-256 77a71c952a5774ee07c55fc424324d391fe94eb298ac4efc6bd956916399f9ca
+SHA-256 9e170990a90f239bad51849e546284e788f1fa4620200cd11339ce9092b16819
 ```
 
 Vita 1.0 passed an independent academic audit in the auditor's personal capacity.
