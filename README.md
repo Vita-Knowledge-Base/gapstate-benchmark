@@ -15,7 +15,7 @@ Vita Benchmark 1.0 is a release-final, independently audited benchmark:
 - qualified human references with **0 unresolved queries**
 - quality, coverage, and deduplicated cost reported separately
 - six deployable context baselines plus a non-deployable human oracle
-- paired episode bootstrap, answerability reporting, and a two-human ceiling
+- paired episode bootstrap, answerability reporting, and a two-rater observed comparison
 - frozen **21/21 release gate**
 
 > This repository distributes code, documentation, schemas, aggregate results, and
