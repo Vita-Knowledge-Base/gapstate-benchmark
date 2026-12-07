@@ -1,0 +1,53 @@
+{
+  "base": {
+    "candidate_episodes_sha256": "244b4252cac2fdaeec48670b02cedb82b028305417c9c17593ba7d8ab13fd8c1",
+    "candidate_queries_sha256": "81b19102429569825d4ac574a3a46f83e4ed9d9fa654194ea0336c07df327298",
+    "episodes": 36,
+    "queries": 72
+  },
+  "combined_denominator": {
+    "episodes": 50,
+    "extension_source_identity_overlap_with_reservation01_09": 0,
+    "queries": 100,
+    "query_id_overlap": 0,
+    "source_replacements": 0
+  },
+  "combined_scoring": {
+    "audit_sha256": "da686eb4fe1a3b103d6a5f42d642a17d9fe59f3ae19c6bc73b9baabe9c30896a",
+    "bootstrap_sha256": "342bbca229ac48579a94f7514b43499b9dce6b34f8892b577df2e6c305befcab",
+    "episodes": 50,
+    "queries": 100,
+    "status": "PASS",
+    "summary_sha256": "24ae4dc80507a28a038df23e68958edc427184c1c533f7a7861f98adec9af88c",
+    "task_feature_route": {
+      "corrections": 0,
+      "glm53_full_history_joint": "48/100",
+      "joint": "48/100",
+      "joint_delta": 0,
+      "known_token_delta": -6626,
+      "regressions": 0,
+      "request_delta": 6
+    }
+  },
+  "extension": {
+    "allocation": {
+      "Assembly101": 5,
+      "CaptainCook4D": 5,
+      "VSTAT": 4
+    },
+    "candidate_episodes_sha256": "9d15789ec447c8f92b3ab7aed64e4c6ae10e3ac30a74383a11d562c8a6b5df43",
+    "candidate_queries_sha256": "c6bd71b1a64b3a7403f074d828980120bea6e455e1ab3fa7d130f0948851a2f0",
+    "episodes": 14,
+    "human_reference": {
+      "ANSWERABLE": 23,
+      "RESOLVED_ABSTENTION": 5,
+      "UNRESOLVED": 0
+    },
+    "queries": 28,
+    "same_source_repairs": 6,
+    "source_replacements": 0
+  },
+  "release": "1.0.0",
+  "release_final": true,
+  "schema": "vita-public-denominator-manifest-v1"
+}

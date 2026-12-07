@@ -1,0 +1,165 @@
+{
+  "comparison": "task_feature_route_vs_glm53_full_history_images",
+  "corrections": [],
+  "cost_delta": {
+    "deduplicated_requests": 6,
+    "known_tokens": -6626,
+    "unknown_usage": 0
+  },
+  "counts": {
+    "both_correct": 48,
+    "both_incorrect": 52,
+    "corrections": 0,
+    "regressions": 0
+  },
+  "coverage_delta": {
+    "delivered": 0,
+    "rate": 0.0
+  },
+  "fixed_denominator": 100,
+  "glm53_full_history_images": {
+    "answerability": {
+      "gold_abstention_queries": 19,
+      "gold_classes": {
+        "ANSWERABLE": 81,
+        "RESOLVED_ABSTENTION": 19
+      },
+      "legal_abstention_predictions": 38
+    },
+    "cost": {
+      "deduplicated_requests": 100,
+      "known_tokens": 178645,
+      "statuses": {
+        "COMPLETE": 100
+      },
+      "unknown_usage": 0
+    },
+    "coverage": {
+      "delivered": 99,
+      "outcomes": {
+        "delivered": 99,
+        "protocol_failure": 1
+      },
+      "planned": 100,
+      "rate": 0.99
+    },
+    "episodes": 50,
+    "quality": {
+      "canonical_fixed_denominator": {
+        "A": {
+          "fixed_denominator_rate": 0.6,
+          "hit": 60,
+          "observed": 99,
+          "planned": 100
+        },
+        "B": {
+          "fixed_denominator_rate": 0.6,
+          "hit": 60,
+          "observed": 99,
+          "planned": 100
+        },
+        "joint": {
+          "fixed_denominator_rate": 0.48,
+          "hit": 48,
+          "observed": 99,
+          "planned": 100
+        },
+        "pair": {
+          "fixed_denominator_rate": 0.6,
+          "hit": 60,
+          "observed": 99,
+          "planned": 100
+        },
+        "past_A": {
+          "fixed_denominator_rate": 0.65,
+          "hit": 65,
+          "observed": 99,
+          "planned": 100
+        }
+      },
+      "utility": {
+        "relaxed_mean": 0.48,
+        "relaxed_sum": 48,
+        "strict_mean": 0.04,
+        "strict_sum": 4
+      }
+    },
+    "queries": 100
+  },
+  "partition": "combined50_100",
+  "quality_delta": {
+    "joint_hits": 0,
+    "joint_rate": 0.0
+  },
+  "regressions": [],
+  "route": {
+    "answerability": {
+      "gold_abstention_queries": 19,
+      "gold_classes": {
+        "ANSWERABLE": 81,
+        "RESOLVED_ABSTENTION": 19
+      },
+      "legal_abstention_predictions": 38
+    },
+    "cost": {
+      "deduplicated_requests": 106,
+      "known_tokens": 172019,
+      "statuses": {
+        "COMPLETE": 106
+      },
+      "unknown_usage": 0
+    },
+    "coverage": {
+      "delivered": 99,
+      "outcomes": {
+        "delivered": 99,
+        "protocol_failure": 1
+      },
+      "planned": 100,
+      "rate": 0.99
+    },
+    "episodes": 50,
+    "quality": {
+      "canonical_fixed_denominator": {
+        "A": {
+          "fixed_denominator_rate": 0.6,
+          "hit": 60,
+          "observed": 99,
+          "planned": 100
+        },
+        "B": {
+          "fixed_denominator_rate": 0.6,
+          "hit": 60,
+          "observed": 99,
+          "planned": 100
+        },
+        "joint": {
+          "fixed_denominator_rate": 0.48,
+          "hit": 48,
+          "observed": 99,
+          "planned": 100
+        },
+        "pair": {
+          "fixed_denominator_rate": 0.6,
+          "hit": 60,
+          "observed": 99,
+          "planned": 100
+        },
+        "past_A": {
+          "fixed_denominator_rate": 0.65,
+          "hit": 65,
+          "observed": 99,
+          "planned": 100
+        }
+      },
+      "utility": {
+        "relaxed_mean": 0.48,
+        "relaxed_sum": 48,
+        "strict_mean": 0.04,
+        "strict_sum": 4
+      }
+    },
+    "queries": 100
+  },
+  "schema": "vita-release10-task-feature-route-analysis-v2"
+}

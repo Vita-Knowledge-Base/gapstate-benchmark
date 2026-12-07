@@ -1,0 +1,352 @@
+{
+  "denominator": {
+    "episodes": 50,
+    "evaluators": 2,
+    "profiles": 4,
+    "queries": 100,
+    "tasks_per_evaluator": 400,
+    "total_scored_rows": 800
+  },
+  "quality_coverage_complete": true,
+  "schema": "vita-human-ceiling-combined-100-results-v1",
+  "status": "COMPLETE_WITH_TIMING_CAVEAT",
+  "summaries": [
+    {
+      "coverage": {
+        "completed": 100,
+        "rate": 1.0
+      },
+      "metrics": {
+        "A": {
+          "hit": 96,
+          "planned": 100,
+          "rate": 0.96
+        },
+        "B": {
+          "hit": 96,
+          "planned": 100,
+          "rate": 0.96
+        },
+        "joint": {
+          "hit": 14,
+          "planned": 100,
+          "rate": 0.14
+        },
+        "pair": {
+          "hit": 96,
+          "planned": 100,
+          "rate": 0.96
+        },
+        "past_A": {
+          "hit": 14,
+          "planned": 100,
+          "rate": 0.14
+        }
+      },
+      "planned": 100,
+      "profile": "current_only",
+      "role": "C1",
+      "timing": {
+        "base_query_elapsed_ms_total": 110,
+        "combined_recorded_ms": 386864,
+        "extension_query_elapsed_ms_total": 386754,
+        "route_prep_elapsed_ms_total": 0
+      }
+    },
+    {
+      "coverage": {
+        "completed": 100,
+        "rate": 1.0
+      },
+      "metrics": {
+        "A": {
+          "hit": 92,
+          "planned": 100,
+          "rate": 0.92
+        },
+        "B": {
+          "hit": 92,
+          "planned": 100,
+          "rate": 0.92
+        },
+        "joint": {
+          "hit": 85,
+          "planned": 100,
+          "rate": 0.85
+        },
+        "pair": {
+          "hit": 92,
+          "planned": 100,
+          "rate": 0.92
+        },
+        "past_A": {
+          "hit": 90,
+          "planned": 100,
+          "rate": 0.9
+        }
+      },
+      "planned": 100,
+      "profile": "full_history_images",
+      "role": "C1",
+      "timing": {
+        "base_query_elapsed_ms_total": 40,
+        "combined_recorded_ms": 8147011,
+        "extension_query_elapsed_ms_total": 8146971,
+        "route_prep_elapsed_ms_total": 0
+      }
+    },
+    {
+      "coverage": {
+        "completed": 100,
+        "rate": 1.0
+      },
+      "metrics": {
+        "A": {
+          "hit": 95,
+          "planned": 100,
+          "rate": 0.95
+        },
+        "B": {
+          "hit": 95,
+          "planned": 100,
+          "rate": 0.95
+        },
+        "joint": {
+          "hit": 95,
+          "planned": 100,
+          "rate": 0.95
+        },
+        "pair": {
+          "hit": 95,
+          "planned": 100,
+          "rate": 0.95
+        },
+        "past_A": {
+          "hit": 100,
+          "planned": 100,
+          "rate": 1.0
+        }
+      },
+      "planned": 100,
+      "profile": "oracle_human_fact_upper_bound",
+      "role": "C1",
+      "timing": {
+        "base_query_elapsed_ms_total": 35,
+        "combined_recorded_ms": 183024,
+        "extension_query_elapsed_ms_total": 182989,
+        "route_prep_elapsed_ms_total": 0
+      }
+    },
+    {
+      "coverage": {
+        "completed": 100,
+        "rate": 1.0
+      },
+      "metrics": {
+        "A": {
+          "hit": 92,
+          "planned": 100,
+          "rate": 0.92
+        },
+        "B": {
+          "hit": 92,
+          "planned": 100,
+          "rate": 0.92
+        },
+        "joint": {
+          "hit": 86,
+          "planned": 100,
+          "rate": 0.86
+        },
+        "pair": {
+          "hit": 92,
+          "planned": 100,
+          "rate": 0.92
+        },
+        "past_A": {
+          "hit": 90,
+          "planned": 100,
+          "rate": 0.9
+        }
+      },
+      "planned": 100,
+      "profile": "task_feature_route",
+      "role": "C1",
+      "timing": {
+        "base_query_elapsed_ms_total": 29,
+        "combined_recorded_ms": 1423811,
+        "extension_query_elapsed_ms_total": 1335884,
+        "route_prep_elapsed_ms_total": 87898
+      }
+    },
+    {
+      "coverage": {
+        "completed": 100,
+        "rate": 1.0
+      },
+      "metrics": {
+        "A": {
+          "hit": 96,
+          "planned": 100,
+          "rate": 0.96
+        },
+        "B": {
+          "hit": 96,
+          "planned": 100,
+          "rate": 0.96
+        },
+        "joint": {
+          "hit": 14,
+          "planned": 100,
+          "rate": 0.14
+        },
+        "pair": {
+          "hit": 96,
+          "planned": 100,
+          "rate": 0.96
+        },
+        "past_A": {
+          "hit": 14,
+          "planned": 100,
+          "rate": 0.14
+        }
+      },
+      "planned": 100,
+      "profile": "current_only",
+      "role": "C2",
+      "timing": {
+        "base_query_elapsed_ms_total": 861007,
+        "combined_recorded_ms": 861155,
+        "extension_query_elapsed_ms_total": 148,
+        "route_prep_elapsed_ms_total": 0
+      }
+    },
+    {
+      "coverage": {
+        "completed": 100,
+        "rate": 1.0
+      },
+      "metrics": {
+        "A": {
+          "hit": 92,
+          "planned": 100,
+          "rate": 0.92
+        },
+        "B": {
+          "hit": 92,
+          "planned": 100,
+          "rate": 0.92
+        },
+        "joint": {
+          "hit": 85,
+          "planned": 100,
+          "rate": 0.85
+        },
+        "pair": {
+          "hit": 92,
+          "planned": 100,
+          "rate": 0.92
+        },
+        "past_A": {
+          "hit": 90,
+          "planned": 100,
+          "rate": 0.9
+        }
+      },
+      "planned": 100,
+      "profile": "full_history_images",
+      "role": "C2",
+      "timing": {
+        "base_query_elapsed_ms_total": 1400002,
+        "combined_recorded_ms": 1400015,
+        "extension_query_elapsed_ms_total": 13,
+        "route_prep_elapsed_ms_total": 0
+      }
+    },
+    {
+      "coverage": {
+        "completed": 100,
+        "rate": 1.0
+      },
+      "metrics": {
+        "A": {
+          "hit": 95,
+          "planned": 100,
+          "rate": 0.95
+        },
+        "B": {
+          "hit": 95,
+          "planned": 100,
+          "rate": 0.95
+        },
+        "joint": {
+          "hit": 95,
+          "planned": 100,
+          "rate": 0.95
+        },
+        "pair": {
+          "hit": 95,
+          "planned": 100,
+          "rate": 0.95
+        },
+        "past_A": {
+          "hit": 100,
+          "planned": 100,
+          "rate": 1.0
+        }
+      },
+      "planned": 100,
+      "profile": "oracle_human_fact_upper_bound",
+      "role": "C2",
+      "timing": {
+        "base_query_elapsed_ms_total": 547662,
+        "combined_recorded_ms": 547671,
+        "extension_query_elapsed_ms_total": 9,
+        "route_prep_elapsed_ms_total": 0
+      }
+    },
+    {
+      "coverage": {
+        "completed": 100,
+        "rate": 1.0
+      },
+      "metrics": {
+        "A": {
+          "hit": 92,
+          "planned": 100,
+          "rate": 0.92
+        },
+        "B": {
+          "hit": 92,
+          "planned": 100,
+          "rate": 0.92
+        },
+        "joint": {
+          "hit": 86,
+          "planned": 100,
+          "rate": 0.86
+        },
+        "pair": {
+          "hit": 92,
+          "planned": 100,
+          "rate": 0.92
+        },
+        "past_A": {
+          "hit": 90,
+          "planned": 100,
+          "rate": 0.9
+        }
+      },
+      "planned": 100,
+      "profile": "task_feature_route",
+      "role": "C2",
+      "timing": {
+        "base_query_elapsed_ms_total": 1491986,
+        "combined_recorded_ms": 1548973,
+        "extension_query_elapsed_ms_total": 10,
+        "route_prep_elapsed_ms_total": 56977
+      }
+    }
+  ],
+  "timing_comparative_claim_authorized": false
+}

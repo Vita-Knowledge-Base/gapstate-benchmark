@@ -1,0 +1,160 @@
+{
+  "files": [
+    {
+      "bytes": 629,
+      "path": ".github/workflows/ci.yml",
+      "sha256": "226d6180e61ba40d651e652f06e37f547fa796f79bef993bdfbe02d7b45b7855"
+    },
+    {
+      "bytes": 327,
+      "path": ".gitignore",
+      "sha256": "eef9ff81635adb0fda21c4de0016662cf1a06a154fe96015ad09ec9aa6890384"
+    },
+    {
+      "bytes": 905,
+      "path": "CITATION.cff",
+      "sha256": "f512374f63883e4aa76ad04ce924fd85354495a4338c2516665f3892a8e1c92d"
+    },
+    {
+      "bytes": 1836,
+      "path": "CONTRIBUTING.md",
+      "sha256": "b25323d4dd15773d8754096319f80b1dd65f12b6348bf75b6c081a93dc3d33ba"
+    },
+    {
+      "bytes": 11362,
+      "path": "LICENSE",
+      "sha256": "b0ce5911b6aaa9eebb3d38321e68cbab4ea883a3d344dd30db4815c7191642bb"
+    },
+    {
+      "bytes": 1707,
+      "path": "NOTICE",
+      "sha256": "892abbb119a18829952f9d3a10c6956750225885caf99092ea1ff5aee4a592eb"
+    },
+    {
+      "bytes": 6395,
+      "path": "README.md",
+      "sha256": "a27207a95c1212a02e080e4643f01cc66d122f64fa5452344dbe74099917e80f"
+    },
+    {
+      "bytes": 1416,
+      "path": "SECURITY.md",
+      "sha256": "58bb308c286c791544671ceb653f7a33019968977a14ee93000e94fd154d02be"
+    },
+    {
+      "bytes": 6433,
+      "path": "audit_public_repo.py",
+      "sha256": "90df1b4b4076a11a625446a53f13350c1a2eb4c651ba10b701915fa9cfb39315"
+    },
+    {
+      "bytes": 967,
+      "path": "build_public_repo.py",
+      "sha256": "21a5b9a546943d03c379bded7fff06236a0b8d97d94be194b1cf783dc7a77470"
+    },
+    {
+      "bytes": 4034,
+      "path": "docs/BENCHMARK.md",
+      "sha256": "22dd8f9b5b4f52d1f8c29d80dd2fca207597be7c0336982e51776806774f7c15"
+    },
+    {
+      "bytes": 3837,
+      "path": "docs/DATA.md",
+      "sha256": "d28477e669ce0ec9e3b0d0f2bf7842a521998e7f347a9673825e2c0fc49cd12d"
+    },
+    {
+      "bytes": 3319,
+      "path": "docs/ETHICS.md",
+      "sha256": "418511593740e1f0273064eb696bf300e03db9d164aae6c884f8d8a6e18b22b4"
+    },
+    {
+      "bytes": 3095,
+      "path": "docs/QUICKSTART.md",
+      "sha256": "b0c4ab781a3d5309b33258d1d7b728bcd6d52d842247caca85e33158a5858e00"
+    },
+    {
+      "bytes": 4235,
+      "path": "docs/RESULTS.md",
+      "sha256": "a0ce7c27a749589a7918300e6098dc23b724743d709b830b927391a4ca934f7d"
+    },
+    {
+      "bytes": 1535,
+      "path": "docs/VERSIONING.md",
+      "sha256": "bda73548b401961680a5b70c71b9749a4a3710daae519e5f735fdf22726dddd2"
+    },
+    {
+      "bytes": 144,
+      "path": "examples/gold.synthetic.jsonl",
+      "sha256": "4e3b01357c4918fa2917a87347a32d732a0e60c909bd8f40fc61b23684afbcf0"
+    },
+    {
+      "bytes": 298,
+      "path": "examples/submission.example.jsonl",
+      "sha256": "9d9fb048f29fce98f4dc6cc7a9834e99a84a6af20531809edcab3a35b3de7522"
+    },
+    {
+      "bytes": 1140,
+      "path": "pyproject.toml",
+      "sha256": "43b7b19d8eacdf81f36db25d3a855420804592b0bb0cf1fb870b0174384ebc3f"
+    },
+    {
+      "bytes": 2298,
+      "path": "release-notes/v1.0.0.md",
+      "sha256": "d85e0a765fc0082de40e43edc01c7b5a7063e8eb36196eda5a7785653878395d"
+    },
+    {
+      "bytes": 3681,
+      "path": "results/combined-bootstrap.json",
+      "sha256": "342bbca229ac48579a94f7514b43499b9dce6b34f8892b577df2e6c305befcab"
+    },
+    {
+      "bytes": 3629,
+      "path": "results/combined-route-analysis.json",
+      "sha256": "ec917adb0aeaa3abcd560f77b0f10ee879bc73b1d3479b9d19b0539fdd55c106"
+    },
+    {
+      "bytes": 22689,
+      "path": "results/combined-summary.json",
+      "sha256": "24ae4dc80507a28a038df23e68958edc427184c1c533f7a7861f98adec9af88c"
+    },
+    {
+      "bytes": 2121,
+      "path": "results/human-ceiling-agreement.json",
+      "sha256": "65cd038e1adcf49c225dfbf5821afe82d126c2aad16786fb61960fa0346ebe05"
+    },
+    {
+      "bytes": 7520,
+      "path": "results/human-ceiling-summary.json",
+      "sha256": "4948347c7aa4b1d69bc2f9a39c82320064e1ccda32e91d5403eaced8cf072d86"
+    },
+    {
+      "bytes": 904,
+      "path": "results/human-ceiling-timing-audit.json",
+      "sha256": "a8c6b32c134aeac1339ed35405c66cbd7fc00f01393e48603256f0007059da16"
+    },
+    {
+      "bytes": 1672,
+      "path": "results/release-denominator-manifest.json",
+      "sha256": "c2cf77eaa83dbe7763d7233e3c47d9417a652ae231bde89d431b478d29ffb56c"
+    },
+    {
+      "bytes": 202,
+      "path": "src/vita_benchmark/__init__.py",
+      "sha256": "fd81ee40790bd738ef6ac2c2e2c9a68ddd4fbebe6b418d72bea5a13d0d9a8486"
+    },
+    {
+      "bytes": 8406,
+      "path": "src/vita_benchmark/scorer.py",
+      "sha256": "cb561e7c8c09df0654e28fc82b1e642c1e3e0c0859b5c8484ebcab0583f6d561"
+    },
+    {
+      "bytes": 1353,
+      "path": "tests/test_public_boundary.py",
+      "sha256": "5e3bb39e8dde5aa95b8cea6b2e60f4a860c6e05b6fc842c3dce08a2ac143242c"
+    },
+    {
+      "bytes": 2417,
+      "path": "tests/test_scorer.py",
+      "sha256": "7e0e149f3579625fff0aae4d5cb7e117d9029af6b192783f08770c10512208d1"
+    }
+  ],
+  "schema": "vita-public-repo-manifest-v1"
+}

@@ -1,0 +1,117 @@
+{
+  "profiles": {
+    "current_only": {
+      "A": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "B": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "joint": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "last_A": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "pair": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "queries": 100
+    },
+    "full_history_images": {
+      "A": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "B": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "joint": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "last_A": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "pair": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "queries": 100
+    },
+    "oracle_human_fact_upper_bound": {
+      "A": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "B": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "joint": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "last_A": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "pair": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "queries": 100
+    },
+    "task_feature_route": {
+      "A": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "B": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "joint": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "last_A": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "pair": {
+        "exact": 100,
+        "planned": 100,
+        "rate": 1.0
+      },
+      "queries": 100
+    }
+  },
+  "schema": "vita-human-ceiling-combined-100-agreement-v1"
+}

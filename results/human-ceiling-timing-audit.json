@@ -1,0 +1,16 @@
+{
+  "comparative_wall_clock_claim_authorized": false,
+  "policy": "Report timing telemetry descriptively with this caveat; do not use it for a Human Ceiling speed or wall-clock superiority claim.",
+  "reason": "Base C1 and Extension14 C2 contain near-zero query-level active-time telemetry outside the separately recovered route-preparation timings. Quality, coverage, agreement, and route-preparation facts strictly validate; cross-profile or cross-human wall-clock comparisons do not.",
+  "reliable_components": [
+    "Base C2 query-level timing",
+    "Extension14 C1 query-level timing",
+    "C1 Base four route-preparation supplement timings",
+    "C2 Extension14 two route-preparation supplement timings"
+  ],
+  "schema": "vita-human-ceiling-timing-telemetry-audit-v1",
+  "unreliable_components": [
+    "Base C1 non-route query-level timing",
+    "Extension14 C2 non-route query-level timing"
+  ]
+}

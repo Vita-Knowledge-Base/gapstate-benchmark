@@ -1,0 +1,171 @@
+# Vita Benchmark
+
+**Fixed-denominator evaluation of persistent visual state across observation gaps.**
+
+Vita asks whether a system can resume a physical task after a gap without confusing an
+earlier state with the state visible now. Each episode contains two queries: one at the
+gap and one after return. A system must decide which of two mutually exclusive visible
+states remains valid and recover the latest known prior state.
+
+Vita Benchmark 1.0 is a release-final, independently audited benchmark:
+
+- **50 episodes / 100 canonical queries / 3 domains**
+- CaptainCook4D, VSTAT, and Assembly101 source material
+- fixed-denominator scoring: failures stay in the denominator and score zero
+- qualified human references with **0 unresolved queries**
+- quality, coverage, and deduplicated cost reported separately
+- six deployable context baselines plus a non-deployable human oracle
+- paired episode bootstrap, answerability reporting, and a two-human ceiling
+- frozen **21/21 release gate**
+
+> This repository distributes code, documentation, schemas, aggregate results, and
+> source pointers. It does **not** redistribute third-party media, hidden Gold, raw
+> human responses, annotator maps, provider receipts, or credentials.
+
+Repository: <https://github.com/Vita-Knowledge-Base/vita-benchmark>  
+Releases: <https://github.com/Vita-Knowledge-Base/vita-benchmark/releases>
+
+## Why Vita?
+
+A model can describe the current frame while still failing a handoff: it may forget what
+was true before the gap, assume an off-frame action happened, or repeat work already
+completed. Vita separates:
+
+1. the state visible now;
+2. the latest state known before the gap; and
+3. whether available evidence supports a definite answer or a legitimate abstention.
+
+Every canonical query stays in the denominator. `UNKNOWN`, output-length failures,
+protocol failures, and unobserved outputs are never silently filtered.
+
+## Main results
+
+Exact joint score on all 100 queries:
+
+| Model family | Current only | Full history | Delivered with history |
+|---|---:|---:|---:|
+| DeepSeek (`deepseek/deepseek-flash`) | 4 | **52** | 99 |
+| GLM (`glm-5.3-flashx`) | 11 | **48** | 99 |
+| Tencent Hy4 (`hy4`) | 4 | **15** | 16 |
+
+Paired episode-bootstrap history gains:
+
+- DeepSeek: **+48 pp**, 95% CI `[+36, +60]`
+- GLM: **+37 pp**, 95% CI `[+25, +49]`
+- Hy4: **+11 pp**, 95% CI `[+3, +21]`
+
+The frozen task-feature route matched GLM full history at **48/100**, used
+**6,626 fewer known tokens**, and required **6 more requests**. This is a
+quality-preserving token signal on this benchmark—not a universal routing claim.
+
+Two additional humans reached 14/100 current-only, 85/100 full-history,
+86/100 task-feature-route, and 95/100 with an oracle past-state fact. The oracle is
+non-deployable. Human timing telemetry does not support comparative wall-clock claims.
+
+See [Results](docs/RESULTS.md) for quality, coverage, cost, confidence intervals, and
+mandatory caveats.
+
+## Quick start
+
+Requires Python 3.10+ and no runtime dependencies.
+
+```bash
+python -m pip install -e .
+python -m unittest discover -s tests -v
+vita-score --help
+```
+
+Score a submission locally when an authorized Gold file is available:
+
+```bash
+vita-score \
+  --gold /secure/path/gold.jsonl \
+  --submission examples/submission.example.jsonl \
+  --output score.json
+```
+
+The public repository intentionally contains no canonical Gold. Official hidden-test
+evaluation must be performed by the benchmark operator or a future authorized scoring
+service. See [Quickstart](docs/QUICKSTART.md).
+
+## Task and answer contract
+
+Each query returns:
+
+```json
+{
+  "A": "KEEP",
+  "B": "REVOKE",
+  "last_A": "SUPPORTED"
+}
+```
+
+- `(A, B)` must be one of `(KEEP, REVOKE)`, `(REVOKE, KEEP)`, or
+  `(CHECK, CHECK)`.
+- `last_A` is `SUPPORTED`, `REFUTED`, or `UNKNOWN`.
+- A submission also declares `outcome`, usage-event IDs, and token usage. Shared
+  physical events are deduplicated.
+
+See [Benchmark](docs/BENCHMARK.md) for the complete contract.
+
+## Data access
+
+Vita uses **source pointers, not bundled media**:
+
+- [CaptainCook4D](https://captaincook4d.github.io/captain-cook/) — upstream
+  Apache-2.0 terms as recorded in the release matrix.
+- [VSTAT](https://huggingface.co/datasets/nyu-visionx/vstat) — self-recorded or
+  synthetic source material under CC BY 4.0 as stated by its source card.
+- [Assembly101](https://huggingface.co/datasets/cvml-nus/assembly101) — gated,
+  CC BY-NC 4.0; media is not rehosted here.
+
+Users must obtain upstream access and follow upstream attribution, access, and use
+conditions. See [Data](docs/DATA.md), [Ethics](docs/ETHICS.md), and [NOTICE](NOTICE).
+
+## Repository map
+
+```text
+docs/                  Benchmark, data, results, ethics, and versioning guides
+examples/              Synthetic submission and Gold examples only
+results/               Aggregate release-final results
+src/vita_benchmark/    Public fixed-denominator scorer
+tests/                 Scorer and public-boundary tests
+release-notes/         Versioned release notes
+audit_public_repo.py   Secret/privacy/restricted-content scanner
+```
+
+## Release integrity
+
+The source release-final archive is frozen separately:
+
+```text
+vita-benchmark-1.0.zip
+SHA-256 77a71c952a5774ee07c55fc424324d391fe94eb298ac4efc6bd956916399f9ca
+```
+
+Vita 1.0 passed an independent academic audit in the auditor's personal capacity.
+This is **not** institutional endorsement by the auditor's university. The public
+repository is a publication surface derived from the audited release and has its own
+privacy and restricted-content audit.
+
+## Citation
+
+The paper record is not yet public. `CITATION.cff` therefore contains release metadata
+without invented personal authors, DOI, or venue. Update those fields only with
+verified bibliographic information. Until then, cite the repository release:
+
+```text
+Vita Benchmark Team. Vita Benchmark, version 1.0.0, 2026.
+```
+
+## License and contributions
+
+Repository-authored code and documentation are provided under the
+[Apache License 2.0](LICENSE). That license does **not** apply to third-party datasets
+or media. See [NOTICE](NOTICE).
+
+Contributions are welcome for scorer bugs, documentation, packaging, and new
+version proposals. Changes to tasks, evidence, answerability, or references require a
+new minor version and cannot silently alter 1.0.x. See
+[CONTRIBUTING](CONTRIBUTING.md) and [Versioning](docs/VERSIONING.md).
+

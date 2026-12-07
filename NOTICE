@@ -1,0 +1,38 @@
+Vita Benchmark
+Copyright 2026 the Vita Benchmark contributors.
+
+This repository's Apache-2.0 license covers only repository-authored code and
+documentation unless a file states otherwise. It does not relicense or grant rights
+to third-party datasets, videos, frames, audio, annotations, trademarks, model
+services, or other upstream materials.
+
+Vita Benchmark 1.0 uses source pointers and aggregate statistics associated with:
+
+1. CaptainCook4D
+   Project: https://captaincook4d.github.io/captain-cook/
+   Terms recorded by the Vita release: Apache-2.0.
+   No CaptainCook4D media is redistributed in this repository.
+
+2. VSTAT
+   Dataset card: https://huggingface.co/datasets/nyu-visionx/vstat
+   Terms recorded by the Vita release: CC BY 4.0 for self-recorded or synthetic
+   videos as stated by the upstream source card.
+   No VSTAT media is redistributed in this repository.
+
+3. Assembly101
+   Dataset/access card: https://huggingface.co/datasets/cvml-nus/assembly101
+   Annotations: https://github.com/assembly-101/assembly101-annotations
+   Terms recorded by the Vita release: CC BY-NC 4.0; access is gated.
+   No Assembly101 media is redistributed in this repository. Users must obtain
+   authorized upstream access and comply with the non-commercial condition.
+
+All upstream names and marks belong to their respective owners. Upstream licenses
+and source cards control the use of upstream materials. This notice is release
+documentation, not legal advice.
+
+The release-final source archive has SHA-256:
+77a71c952a5774ee07c55fc424324d391fe94eb298ac4efc6bd956916399f9ca
+
+The independent audit was conducted in the auditor's personal academic capacity and
+does not represent institutional endorsement.
+

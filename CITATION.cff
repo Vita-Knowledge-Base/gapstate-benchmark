@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use Vita Benchmark, cite the versioned repository release and the paper once public."
+title: "Vita Benchmark"
+type: software
+version: 1.0.0
+date-released: 2026-12-07
+authors:
+  - name: "Vita Benchmark Team"
+repository-code: "https://github.com/Vita-Knowledge-Base/vita-benchmark"
+url: "https://github.com/Vita-Knowledge-Base/vita-benchmark"
+license: Apache-2.0
+abstract: >-
+  A fixed-denominator benchmark for persistent visual state across observation
+  gaps, with answerability-aware reporting, separated quality/coverage/cost,
+  and human-ceiling evaluation.
+keywords:
+  - benchmark
+  - video understanding
+  - multimodal memory
+  - task handoff
+  - visual state
+notes: >-
+  Add verified personal authors, DOI, and paper metadata before paper
+  publication. The Apache-2.0 license applies only to repository-authored code
+  and documentation, not third-party data.
+

@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "private/restricted path components",
+    "media/archive/binary suffixes",
+    "credentials and secret-like tokens",
+    "signed URLs",
+    "absolute user paths",
+    "private artifact markers",
+    "UTF-8 and reviewed file types"
+  ],
+  "files": 31,
+  "findings": [],
+  "schema": "vita-public-repo-audit-v1",
+  "status": "PASS"
+}
