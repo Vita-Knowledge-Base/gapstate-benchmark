@@ -1,9 +1,9 @@
 {
   "files": [
     {
-      "bytes": 629,
+      "bytes": 733,
       "path": ".github/workflows/ci.yml",
-      "sha256": "226d6180e61ba40d651e652f06e37f547fa796f79bef993bdfbe02d7b45b7855"
+      "sha256": "663140e005db69b45bf350262357619905583a3febb8776204a720696526c172"
     },
     {
       "bytes": 327,
@@ -41,9 +41,9 @@
       "sha256": "58bb308c286c791544671ceb653f7a33019968977a14ee93000e94fd154d02be"
     },
     {
-      "bytes": 6433,
+      "bytes": 6497,
       "path": "audit_public_repo.py",
-      "sha256": "90df1b4b4076a11a625446a53f13350c1a2eb4c651ba10b701915fa9cfb39315"
+      "sha256": "9d2b0da3803e4009c620d804c21e1bd5960a9e208f400e1eeb3f60519cce21db"
     },
     {
       "bytes": 967,

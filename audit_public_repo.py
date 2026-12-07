@@ -131,7 +131,10 @@ def audit_repository(root: Path) -> dict[str, Any]:
         if not path.is_file():
             continue
         relative = path.relative_to(root)
-        if any(part in EXCLUDED_DIRS for part in relative.parts):
+        if any(
+            part in EXCLUDED_DIRS or part.endswith(".egg-info")
+            for part in relative.parts
+        ):
             continue
         if relative.name in {"PUBLIC_REPO_AUDIT.json", "PUBLIC_REPO_MANIFEST.json"}:
             continue
