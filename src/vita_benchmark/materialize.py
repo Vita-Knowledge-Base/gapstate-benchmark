@@ -1,4 +1,4 @@
-"""Materialize answer-free Vita evidence from authorized upstream media."""
+"""Materialize answer-free GapState evidence from authorized upstream media."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ def _sha256(path: Path) -> str:
 
 
 def _download(url: str, target: Path) -> None:
-    request = urllib.request.Request(url, headers={"User-Agent": "vita-benchmark/1.0"})
+    request = urllib.request.Request(url, headers={"User-Agent": "gapstate-benchmark/1.0"})
     with urllib.request.urlopen(request, timeout=180) as response, target.open("wb") as out:
         shutil.copyfileobj(response, out)
 

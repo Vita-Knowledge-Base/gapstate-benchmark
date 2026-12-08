@@ -7,7 +7,7 @@ Security and privacy fixes are accepted for the latest `1.0.x` release.
 ## Report privately
 
 Use the repository's
-[private security advisory](https://github.com/Vita-Knowledge-Base/vita-benchmark/security/advisories/new).
+[private security advisory](https://github.com/Vita-Knowledge-Base/gapstate-benchmark/security/advisories/new).
 If that feature is unavailable, contact the repository owners through the team's
 verified private channel. Do not open a public issue for sensitive reports.
 

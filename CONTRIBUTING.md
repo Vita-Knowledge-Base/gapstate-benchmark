@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping improve Vita.
+Thank you for helping improve GapState.
 
 ## Good contributions
 

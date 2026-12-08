@@ -1,18 +1,18 @@
 cff-version: 1.2.0
-message: "If you use Vita Benchmark, cite the versioned repository release and the paper once public."
-title: "Vita Benchmark"
+message: "If you use GapState Benchmark, cite the versioned repository release and the paper once public."
+title: "GapState Benchmark"
 type: software
-version: 1.0.1
-date-released: 2026-12-07
+version: 1.0.2
+date-released: 2026-12-08
 authors:
-  - name: "Vita Benchmark Team"
-repository-code: "https://github.com/Vita-Knowledge-Base/vita-benchmark"
-url: "https://github.com/Vita-Knowledge-Base/vita-benchmark"
+  - name: "GapState Benchmark Team"
+repository-code: "https://github.com/Vita-Knowledge-Base/gapstate-benchmark"
+url: "https://github.com/Vita-Knowledge-Base/gapstate-benchmark"
 license: Apache-2.0
 abstract: >-
   A fixed-denominator benchmark for persistent visual state across observation
   gaps, with answerability-aware reporting, separated quality/coverage/cost,
-  and human-ceiling evaluation.
+  and a two-rater observed comparison.
 keywords:
   - benchmark
   - video understanding
@@ -20,6 +20,9 @@ keywords:
   - task handoff
   - visual state
 notes: >-
+  GapState Benchmark was originally released under the working name
+  "Vita Benchmark". Canonical task IDs, schemas, Gold, denominator, and scores
+  retain their original compatibility identifiers.
   Add verified personal authors, DOI, and paper metadata before paper
   publication. The Apache-2.0 license applies only to repository-authored code
   and documentation, not third-party data.

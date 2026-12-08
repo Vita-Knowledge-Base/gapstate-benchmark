@@ -1,4 +1,4 @@
-"""Public tools for Vita Benchmark."""
+"""Public tools for GapState Benchmark."""
 
 from .scorer import (
     normalize_submission_rows,
@@ -13,5 +13,5 @@ __all__ = [
     "score_rows",
     "validate_submission_rows",
 ]
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 

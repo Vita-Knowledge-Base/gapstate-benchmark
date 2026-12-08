@@ -35,7 +35,7 @@ for readability.
 | GLM | 58→60 | 19→65 | **11→48** | 100→99 | `[+25,+49]` pp |
 | Tencent Hy4 | 27→15 | 6→16 | **4→15** | 33→16 | `[+3,+21]` pp |
 
-Providing historical evidence improves exact joint recovery under Vita's contract,
+Providing historical evidence improves exact joint recovery under GapState's contract,
 primarily by improving the historical `past_A` field. Current-only is intentionally
 not permitted to infer unseen history from task order or common sense; it should report
 `UNKNOWN` when no earlier visual observation is supplied. These results therefore do

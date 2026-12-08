@@ -1,28 +1,32 @@
-Vita Benchmark
-Copyright 2026 the Vita Benchmark contributors.
+GapState Benchmark
+Copyright 2026 the GapState Benchmark contributors.
 
 This repository's Apache-2.0 license covers only repository-authored code and
 documentation unless a file states otherwise. It does not relicense or grant rights
 to third-party datasets, videos, frames, audio, annotations, trademarks, model
 services, or other upstream materials.
 
-Vita Benchmark 1.0 uses source pointers and aggregate statistics associated with:
+GapState Benchmark 1.0 uses source pointers and aggregate statistics associated with:
+
+The immutable v1.0.0/v1.0.1 releases were originally published under the working
+name “Vita Benchmark.” This naming change does not alter upstream attribution,
+canonical task identifiers, or release hashes.
 
 1. CaptainCook4D
    Project: https://captaincook4d.github.io/captain-cook/
-   Terms recorded by the Vita release: Apache-2.0.
+   Terms recorded by the original v1.0 release: Apache-2.0.
    No CaptainCook4D media is redistributed in this repository.
 
 2. VSTAT
    Dataset card: https://huggingface.co/datasets/nyu-visionx/vstat
-   Terms recorded by the Vita release: CC BY 4.0 for self-recorded or synthetic
+   Terms recorded by the original v1.0 release: CC BY 4.0 for self-recorded or synthetic
    videos as stated by the upstream source card.
    No VSTAT media is redistributed in this repository.
 
 3. Assembly101
    Dataset/access card: https://huggingface.co/datasets/cvml-nus/assembly101
    Annotations: https://github.com/assembly-101/assembly101-annotations
-   Terms recorded by the Vita release: CC BY-NC 4.0; access is gated.
+   Terms recorded by the original v1.0 release: CC BY-NC 4.0; access is gated.
    No Assembly101 media is redistributed in this repository. Users must obtain
    authorized upstream access and comply with the non-commercial condition.
 

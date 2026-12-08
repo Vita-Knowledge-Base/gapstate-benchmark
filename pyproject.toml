@@ -3,13 +3,13 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "vita-benchmark"
-version = "1.0.1"
-description = "Public scorer and validation tools for Vita Benchmark"
+name = "gapstate-benchmark"
+version = "1.0.2"
+description = "Public scorer and validation tools for GapState Benchmark"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
-authors = [{name = "Vita Benchmark Team"}]
+authors = [{name = "GapState Benchmark Team"}]
 keywords = ["benchmark", "video", "multimodal", "memory", "handoff"]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
@@ -20,12 +20,17 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/Vita-Knowledge-Base/vita-benchmark"
-Repository = "https://github.com/Vita-Knowledge-Base/vita-benchmark"
-Issues = "https://github.com/Vita-Knowledge-Base/vita-benchmark/issues"
-Releases = "https://github.com/Vita-Knowledge-Base/vita-benchmark/releases"
+Homepage = "https://github.com/Vita-Knowledge-Base/gapstate-benchmark"
+Repository = "https://github.com/Vita-Knowledge-Base/gapstate-benchmark"
+Issues = "https://github.com/Vita-Knowledge-Base/gapstate-benchmark/issues"
+Releases = "https://github.com/Vita-Knowledge-Base/gapstate-benchmark/releases"
 
 [project.scripts]
+gapstate-score = "vita_benchmark.scorer:cli"
+gapstate-validate = "vita_benchmark.scorer:validate_cli"
+gapstate-normalize = "vita_benchmark.scorer:normalize_cli"
+gapstate-materialize = "vita_benchmark.materialize:cli"
+# Deprecated compatibility aliases from the original working name.
 vita-score = "vita_benchmark.scorer:cli"
 vita-validate = "vita_benchmark.scorer:validate_cli"
 vita-normalize = "vita_benchmark.scorer:normalize_cli"

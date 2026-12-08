@@ -1,6 +1,6 @@
 # Canonical evaluation workflow
 
-Vita 1.0 uses an **answer-free public task package** and a **private Gold**. Anyone with
+GapState 1.0 uses an **answer-free public task package** and a **private Gold**. Anyone with
 authorized access to the three upstream source datasets can materialize the evidence, run a
 system, and validate a complete 100-row submission. Official quality scores are returned by the
 benchmark operator without distributing Gold.
@@ -24,7 +24,7 @@ annotator identity, media, provider receipt, or credential**.
 ## 2. Obtain upstream media
 
 Users must accept and follow each upstream dataset's terms. In particular, Assembly101 is gated
-and non-commercial; Vita never downloads it automatically or redistributes it.
+and non-commercial; GapState never downloads it automatically or redistributes it.
 
 For each episode, save the exact source video as:
 
@@ -36,7 +36,7 @@ The materializer verifies its byte size and SHA-256 before extracting evidence. 
 sources, the helper may download the pinned public URL:
 
 ```bash
-vita-materialize \
+gapstate-materialize \
   --episodes tasks/v1.0/episodes.jsonl \
   --source-dir sources \
   --evidence-dir evidence \
@@ -74,11 +74,11 @@ If a model call fails, retain the row with `physical_failure`. If raw output is 
 normalizer so it becomes `protocol_failure`, not a deleted query:
 
 ```bash
-vita-normalize raw-submission.jsonl \
+gapstate-normalize raw-submission.jsonl \
   --queries tasks/v1.0/queries.jsonl \
   --output submission.jsonl
 
-vita-validate submission.jsonl
+gapstate-validate submission.jsonl
 ```
 
 Duplicate or extra IDs remain hard errors. Missing IDs are materialized as explicit

@@ -2,7 +2,7 @@
 
 ## Scope
 
-Vita evaluates persistent visual state across an observation gap. An episode includes:
+GapState evaluates persistent visual state across an observation gap. An episode includes:
 
 1. earlier task evidence;
 2. a gap query;
@@ -12,7 +12,7 @@ Vita evaluates persistent visual state across an observation gap. An episode inc
 The two queries in an episode are statistically related. Bootstrap and other paired
 comparisons therefore use the **episode**, not the query, as the resampling unit.
 
-Vita 1.0 contains 50 episodes and 100 queries from three task-centered domains.
+GapState 1.0 contains 50 episodes and 100 queries from three task-centered domains.
 The complete answer-free execution contract is public in `tasks/v1.0/`; hidden labels
 remain private.
 
@@ -83,7 +83,7 @@ Reference rows belong to:
 - `RESOLVED_ABSTENTION`
 - `UNRESOLVED`
 
-Vita 1.0 contains 81 answerable and 19 resolved-abstention queries, with 0 unresolved.
+GapState 1.0 contains 81 answerable and 19 resolved-abstention queries, with 0 unresolved.
 Answerability slices and abstention utility are diagnostic. They cannot replace
 canonical fixed-denominator scores.
 

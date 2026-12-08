@@ -1,6 +1,6 @@
 # Versioning and errata
 
-Vita uses semantic release versions with stricter dataset rules.
+GapState uses semantic release versions with stricter dataset rules.
 
 ## Version classes
 
@@ -58,7 +58,7 @@ Every result must bind to:
 
 Results from different manifests must not be silently merged.
 
-## Vita 1.0.0
+## GapState 1.0.0
 
 Release-final source archive:
 
@@ -70,7 +70,7 @@ The public GitHub publication has a separate generated manifest because it conta
 repository-specific documentation and tests. It does not replace the release-final
 archive hash above.
 
-## Vita 1.0.1
+## GapState 1.0.1
 
 Patch publication; canonical tasks, evidence, Gold, denominator, labels, and all
 published scores are unchanged.
@@ -86,6 +86,22 @@ Changes:
   row-level abstention utility, and the two-rater observed comparison;
 - fixes editable-install CI/public-audit compatibility.
 
-Score impact: **none**. Vita 1.0.1 remains bound to the unchanged 1.0.0 Release-final
+Score impact: **none**. GapState 1.0.1 remains bound to the unchanged 1.0.0 Release-final
 archive and Gold.
+
+## GapState 1.0.2
+
+Naming-only compatibility patch. The public name changes from the original
+working name **Vita Benchmark** to **GapState Benchmark**.
+
+The following legacy identifiers intentionally remain unchanged so existing results
+and scripts continue to resolve:
+
+- `r09-*` and `r09x14-*` task/evidence IDs;
+- `vita-*` JSON schema identifiers;
+- the `vita_benchmark` Python import path;
+- deprecated `vita-*` CLI aliases;
+- immutable `v1.0.0` and `v1.0.1` release assets.
+
+Score impact: **none**.
 

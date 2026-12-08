@@ -1,13 +1,13 @@
-# Vita Benchmark
+# GapState Benchmark
 
 **Fixed-denominator evaluation of persistent visual state across observation gaps.**
 
-Vita asks whether a system can resume a physical task after a gap without confusing an
+GapState asks whether a system can resume a physical task after a gap without confusing an
 earlier state with the state visible now. Each episode contains two queries: one at the
 gap and one after return. A system must decide which of two mutually exclusive visible
 states remains valid and recover the latest known prior state.
 
-Vita Benchmark 1.0 is a release-final, independently audited benchmark:
+GapState Benchmark 1.0 is a release-final, independently audited benchmark:
 
 - **50 episodes / 100 canonical queries / 3 domains**
 - CaptainCook4D, VSTAT, and Assembly101 source material
@@ -22,14 +22,19 @@ Vita Benchmark 1.0 is a release-final, independently audited benchmark:
 > answer-free canonical tasks/source pointers. It does **not** redistribute third-party media, hidden Gold, raw
 > human responses, annotator maps, provider receipts, or credentials.
 
-Repository: <https://github.com/Vita-Knowledge-Base/vita-benchmark>  
-Releases: <https://github.com/Vita-Knowledge-Base/vita-benchmark/releases>
+Repository: <https://github.com/Vita-Knowledge-Base/gapstate-benchmark>
+Releases: <https://github.com/Vita-Knowledge-Base/gapstate-benchmark/releases>
 
-## Why Vita?
+> **Naming note.** GapState Benchmark was originally released under the working
+> name **Vita Benchmark**. This is a branding change only: tasks, evidence, Gold,
+> IDs, schemas, denominator, scores, and audit bindings are unchanged. Legacy
+> `vita-*` CLI commands and the `vita_benchmark` Python import remain compatible.
+
+## Why GapState?
 
 A model can describe the current frame while still failing a handoff: it may forget what
 was true before the gap, assume an off-frame action happened, or repeat work already
-completed. Vita separates:
+completed. GapState separates:
 
 1. the state visible now;
 2. the latest state known before the gap; and
@@ -74,13 +79,13 @@ Requires Python 3.10+ and no runtime dependencies.
 ```bash
 python -m pip install -e .
 python -m unittest discover -s tests -v
-vita-score --help
+gapstate-score --help
 ```
 
 Score a submission locally when an authorized Gold file is available:
 
 ```bash
-vita-score \
+gapstate-score \
   --gold /secure/path/gold.jsonl \
   --submission examples/submission.example.jsonl \
   --output score.json
@@ -118,7 +123,7 @@ See [Benchmark](docs/BENCHMARK.md) for the complete contract.
 
 ## Data access
 
-Vita uses **source pointers, not bundled media**:
+GapState uses **source pointers, not bundled media**:
 
 - [CaptainCook4D](https://captaincook4d.github.io/captain-cook/) — upstream
   Apache-2.0 terms as recorded in the release matrix.
@@ -137,7 +142,8 @@ docs/                  Benchmark, data, results, ethics, and versioning guides
 tasks/v1.0/            Answer-free canonical task and evidence contract
 examples/              Synthetic submission and Gold examples only
 results/               Aggregate release-final results
-src/vita_benchmark/    Public fixed-denominator scorer
+src/gapstate_benchmark/ Preferred public Python import
+src/vita_benchmark/    Legacy-compatible implementation/import
 tests/                 Scorer and public-boundary tests
 release-notes/         Versioned release notes
 audit_public_repo.py   Secret/privacy/restricted-content scanner
@@ -148,11 +154,12 @@ audit_public_repo.py   Secret/privacy/restricted-content scanner
 The source release-final archive is frozen separately:
 
 ```text
-vita-benchmark-1.0.zip
+vita-benchmark-1.0.zip  # immutable historical v1.0.0 archive
 SHA-256 9e170990a90f239bad51849e546284e788f1fa4620200cd11339ce9092b16819
 ```
 
-Vita 1.0 passed an independent academic audit in the auditor's personal capacity.
+GapState 1.0 passed an independent academic audit under its original working name,
+Vita Benchmark, in the auditor's personal capacity.
 This is **not** institutional endorsement by the auditor's university. The public
 repository is a publication surface derived from the audited release and has its own
 privacy and restricted-content audit.
@@ -164,7 +171,7 @@ without invented personal authors, DOI, or venue. Update those fields only with
 verified bibliographic information. Until then, cite the repository release:
 
 ```text
-Vita Benchmark Team. Vita Benchmark, version 1.0.1, 2026.
+GapState Benchmark Team. GapState Benchmark, version 1.0.2, 2026.
 ```
 
 ## License and contributions

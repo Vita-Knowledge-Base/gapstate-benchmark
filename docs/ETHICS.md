@@ -15,14 +15,14 @@ not evidence of institutional approval or exemption.
 
 ## Independent audit
 
-Vita 1.0 passed a technical and process audit by an independent academic auditor. The
+GapState 1.0 passed a technical and process audit by an independent academic auditor. The
 auditor acted in a personal academic capacity. The audit does not constitute
 institutional endorsement, legal advice, or ethics-board approval.
 
 ## Privacy
 
 The upstream task videos may depict hands, body portions, voices, or task performance.
-Vita does not require identity inference and must not be used for:
+GapState does not require identity inference and must not be used for:
 
 - biometric identification;
 - employee or student surveillance;
@@ -64,7 +64,7 @@ non-route active-time telemetry.
 
 ## Generalization
 
-Vita 1.0 has 50 episodes across three task-centered domains. It does not establish
+GapState 1.0 has 50 episodes across three task-centered domains. It does not establish
 performance for arbitrary long videos, all physical tasks, all languages, all sensors,
 robot control, fairness across demographic groups, or safety in deployment.
 

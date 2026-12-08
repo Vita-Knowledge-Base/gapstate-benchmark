@@ -2,7 +2,7 @@
 
 ## Distribution model
 
-Vita follows a **pointer-not-media** release model. This repository contains no video,
+GapState follows a **pointer-not-media** release model. This repository contains no video,
 frame, audio, or other third-party evidence payload. Users obtain source data from the
 upstream providers under upstream conditions.
 
@@ -21,8 +21,8 @@ media remain operator/upstream controlled because:
 - Project: <https://captaincook4d.github.io/captain-cook/>
 - Official downloader metadata:
   <https://github.com/CaptainCook4D/downloader/blob/main/metadata/download_links.json>
-- Upstream terms recorded for Vita 1.0: Apache-2.0
-- Vita use: source pointers, hashes, task metadata, and aggregate statistics
+- Upstream terms recorded for GapState 1.0: Apache-2.0
+- GapState use: source pointers, hashes, task metadata, and aggregate statistics
 - Media redistributed here: **no**
 
 Verify the exact upstream release and attribution text when acquiring the data.
@@ -32,9 +32,9 @@ Verify the exact upstream release and attribution text when acquiring the data.
 - Dataset card: <https://huggingface.co/datasets/nyu-visionx/vstat>
 - Revision used for source selection:
   `21b3198fb46627acea9770216a36651a407394b8`
-- Upstream terms recorded for Vita 1.0: CC BY 4.0 for self-recorded or synthetic
+- Upstream terms recorded for GapState 1.0: CC BY 4.0 for self-recorded or synthetic
   videos as stated by the source card
-- Vita use: source pointers, hashes, task metadata, and aggregate statistics
+- GapState use: source pointers, hashes, task metadata, and aggregate statistics
 - Media redistributed here: **no**
 
 Users must preserve attribution and change notices required by the upstream source.
@@ -46,8 +46,8 @@ Users must preserve attribution and change notices required by the upstream sour
 - Revision used for source selection:
   `bfc15ea5e3f0bc8f8c232af6c1b45aa137a9d967`
 - Access: gated
-- Upstream terms recorded for Vita 1.0: CC BY-NC 4.0
-- Vita use: opaque task metadata, source pointers, hashes, and aggregate statistics
+- Upstream terms recorded for GapState 1.0: CC BY-NC 4.0
+- GapState use: opaque task metadata, source pointers, hashes, and aggregate statistics
 - Media redistributed here: **no**
 
 Users must obtain authorized upstream access. The non-commercial condition applies;
@@ -94,11 +94,11 @@ was replaced and repaired tasks received new IDs.
 ## Evaluation requests
 
 Authorized users can materialize official evidence from upstream media using
-`tasks/v1.0/episodes.jsonl` and `vita-materialize`. Official hidden-Gold scoring is
+`tasks/v1.0/episodes.jsonl` and `gapstate-materialize`. Official hidden-Gold scoring is
 requested with the repository's **Evaluation request** issue template; only metadata
 and the submission SHA-256 belong in the public issue. The operator provides a private
 transfer channel and returns versioned aggregate results. See
-[`EVALUATION.md`](EVALUATION.md). Do not ask upstream dataset maintainers for Vita's
+[`EVALUATION.md`](EVALUATION.md). Do not ask upstream dataset maintainers for GapState's
 hidden Gold; it is maintained separately from upstream source data.
 
 ## Legal boundary

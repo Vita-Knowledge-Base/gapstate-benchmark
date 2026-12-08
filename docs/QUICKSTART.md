@@ -2,13 +2,22 @@
 
 ## 1. Install
 
-Vita's public scorer has no third-party runtime dependencies.
+GapState's public scorer has no third-party runtime dependencies.
 
 ```bash
-git clone https://github.com/Vita-Knowledge-Base/vita-benchmark.git
-cd vita-benchmark
+git clone https://github.com/Vita-Knowledge-Base/gapstate-benchmark.git
+cd gapstate-benchmark
 python -m pip install -e .
 ```
+
+Preferred Python import:
+
+```python
+from gapstate_benchmark import score_rows
+```
+
+`vita_benchmark` and the `vita-*` commands remain deprecated compatibility
+aliases for the original working name.
 
 ## 2. Run tests and the public audit
 
@@ -37,7 +46,7 @@ python -m json.tool tasks/v1.0/MANIFEST.json
 wc -l tasks/v1.0/episodes.jsonl tasks/v1.0/queries.jsonl
 ```
 
-Expected counts are 50 episodes and 100 queries. Use `vita-materialize` with
+Expected counts are 50 episodes and 100 queries. Use `gapstate-materialize` with
 authorized upstream media as described in [Evaluation](EVALUATION.md).
 
 `examples/submission.example.jsonl` is synthetic and contains two rows. A canonical
@@ -82,7 +91,7 @@ scores zero. Never remove a row because the system failed.
 For raw outputs, normalize missing or malformed results into explicit failures:
 
 ```bash
-vita-normalize raw-submission.jsonl \
+gapstate-normalize raw-submission.jsonl \
   --queries tasks/v1.0/queries.jsonl \
   --output submission.jsonl
 ```
@@ -92,7 +101,7 @@ Duplicate/extra IDs still fail closed; missing IDs become `protocol_failure`.
 ## 4. Validate a submission without Gold
 
 ```bash
-vita-validate examples/submission.example.jsonl
+gapstate-validate examples/submission.example.jsonl
 ```
 
 This validates schema, labels, outcomes, duplicate IDs, and usage events. It cannot
@@ -103,7 +112,7 @@ compute canonical quality without an authorized Gold file.
 The repository includes a clearly synthetic Gold file only for testing:
 
 ```bash
-vita-score \
+gapstate-score \
   --gold examples/gold.synthetic.jsonl \
   --submission examples/submission.example.jsonl
 ```
@@ -113,11 +122,11 @@ scores zero on the two-query denominator.
 
 ## 6. Score the real hidden test
 
-Canonical Vita Gold is private. If you are an authorized evaluator:
+Canonical GapState Gold is private. If you are an authorized evaluator:
 
 ```bash
-vita-score \
-  --gold /secure/operator/location/vita-1.0-gold.jsonl \
+gapstate-score \
+  --gold /secure/operator/location/gapstate-1.0-gold.jsonl \
   --submission submission.jsonl \
   --output score.json
 ```

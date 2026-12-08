@@ -1,5 +1,5 @@
 name: Evaluation request
-description: Request controlled hidden-Gold scoring for a complete Vita 1.0 submission.
+description: Request controlled hidden-Gold scoring for a complete GapState 1.0 submission.
 title: "[Evaluation] "
 labels: ["evaluation-request"]
 body:

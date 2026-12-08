@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fixed-denominator scorer and submission validator for Vita Benchmark."""
+"""Fixed-denominator scorer and submission validator for GapState Benchmark."""
 
 from __future__ import annotations
 
@@ -330,7 +330,7 @@ def cli() -> None:
 
 
 def validate_cli() -> None:
-    parser = argparse.ArgumentParser(description="Validate a Vita submission without Gold.")
+    parser = argparse.ArgumentParser(description="Validate a GapState submission without Gold.")
     parser.add_argument("submission", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -340,7 +340,7 @@ def validate_cli() -> None:
 
 def normalize_cli() -> None:
     parser = argparse.ArgumentParser(
-        description="Normalize raw outputs into a complete fail-closed Vita submission."
+        description="Normalize raw outputs into a complete fail-closed GapState submission."
     )
     parser.add_argument("raw_submission", type=Path)
     parser.add_argument(
